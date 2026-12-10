@@ -1,0 +1,243 @@
+/* 首页：首屏、训练清单、怎么玩三步 */
+
+/* ---------- hero ---------- */
+.hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 66px 24px 34px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 58px;
+  align-items: center;
+}
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 0.92rem; color: var(--muted); }
+.eyebrow .beacon {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lime);
+  border: 2px solid var(--ink);
+  box-shadow: 0 0 0 4px #d5f36e55;
+}
+.hero h1 {
+  font-family: "Fredoka", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(2.8rem, 5.6vw, 4.7rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  margin: 18px 0 20px;
+}
+.hero-lead { max-width: 30em; color: var(--muted); font-size: 1.08rem; line-height: 1.85; margin: 0 0 30px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.hero-foot { margin-top: 28px; font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.hero-foot .spark { color: var(--pink-deep); font-weight: 800; }
+
+.hero-visual { position: relative; padding: 12px 16px 20px 0; }
+.preview-card {
+  position: relative;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 32px;
+  padding: 18px;
+  box-shadow: 10px 10px 0 var(--ink);
+  transform: rotate(-1.4deg);
+}
+.preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 13px;
+  margin-bottom: 14px;
+  border-bottom: 2px dashed #1d343830;
+}
+.preview-title { font-weight: 800; font-size: 0.98rem; }
+.preview-title span { color: var(--muted); font-weight: 600; }
+.preview-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: var(--lime);
+}
+.preview-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); display: block; }
+.preview-grid {
+  background: #E9F5D9;
+  border-radius: 20px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  max-width: 360px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.float-chip {
+  position: absolute;
+  z-index: 2;
+  background: var(--card);
+  border: var(--line);
+  border-radius: 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 9px 13px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.float-chip b { font-family: "IBM Plex Mono", monospace; font-size: 0.95rem; }
+.chip-a { top: -14px; right: -4px; transform: rotate(5deg); background: var(--sky); }
+.chip-b { bottom: 12px; left: -18px; transform: rotate(-6deg); background: var(--butter); }
+.chip-c { bottom: -20px; right: 44px; transform: rotate(3deg); background: #fff; }
+
+/* ---------- 怎么玩三步 ---------- */
+.steps {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px 88px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  scroll-margin-top: 84px;
+}
+.step { border-top: 2px solid var(--ink); padding-top: 16px; }
+.step-num { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 0.82rem; color: var(--pink-deep); }
+.step h3 { font-size: 1.08rem; margin: 8px 0 6px; }
+.step p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+
+/* ---------- 训练清单 ---------- */
+.trainings { max-width: 1180px; margin: 0 auto; padding: 8px 24px 84px; scroll-margin-top: 84px; }
+.trainings .page-head { margin-bottom: 22px; }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 26px; }
+.page-head h2 {
+  font-family: "Fredoka", "PingFang SC", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  letter-spacing: -0.03em;
+  margin: 12px 0 6px;
+  line-height: 1.15;
+}
+.page-head p { margin: 0; color: var(--muted); }
+
+.filter-row { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 26px; }
+.filter { border: var(--line); background: var(--card); border-radius: 999px; padding: 8px 17px; font-weight: 700; cursor: pointer; }
+.filter[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* 六张卡片等宽：6 列网格里各占 3 列，PC 上排成 2 列（3 行） */
+.training-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+.training-card {
+  grid-column: span 3;
+  border: var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.training-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+.training-card:active { transform: translate(4px, 4px); box-shadow: 2px 2px 0 var(--ink); }
+
+.card-art {
+  height: 146px;
+  background: var(--tint);
+  border-bottom: var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.card-art::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 2px dashed #1d343822;
+  right: -50px;
+  top: -70px;
+}
+.card-art svg { position: relative; z-index: 1; }
+.card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.card-kind { font-size: 0.79rem; font-weight: 800; color: var(--pink-deep); letter-spacing: 0.02em; }
+.card-title { font-family: "Fredoka", "PingFang SC", sans-serif; font-size: 1.55rem; font-weight: 700; letter-spacing: -0.02em; }
+.card-desc { margin: 0; color: var(--muted); line-height: 1.7; font-size: 0.94rem; max-width: 34em; }
+.card-meta {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+.card-meta .best { color: var(--ink); }
+.card-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 900;
+  font-size: 1.1rem;
+  flex: none;
+}
+
+/* 卡片插画里的四只小动物：始终横着排成一排，不换行 */
+.art-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+/*
+ * 尺寸必须写成 .art-row .pet-cell：pet.css 里的 `.pet-cell { width: var(--cell, auto) }`
+ * 是后加载的同优先级规则，只写 .art-pet 会被它覆盖成 auto，角色就塌成 0 宽。
+ */
+.art-row .pet-cell { width: 88px; height: 88px; flex: none; }
+.art-row .pet-cell:nth-child(2) { width: 96px; height: 96px; }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 48px; }
+  .hero-visual { max-width: 600px; width: 100%; }
+  .training-grid { grid-template-columns: repeat(2, 1fr); }
+  .training-card { grid-column: span 1; }
+  .steps { grid-template-columns: 1fr; gap: 18px; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 40px 18px 20px; gap: 42px; }
+  .hero h1 { font-size: 2.7rem; }
+  .hero-visual { padding: 0 8px 18px 0; }
+  .preview-card { transform: none; box-shadow: 6px 6px 0 var(--ink); padding: 13px; }
+  .preview-grid { padding: 12px; gap: 4px; }
+  .chip-a { right: -2px; top: -26px; }
+  .chip-b { left: -4px; }
+  .chip-c { right: 14px; }
+  .trainings { padding: 8px 16px 60px; }
+  .training-grid { grid-template-columns: 1fr; gap: 16px; }
+  .card-art { height: 120px; }
+  .card-body { padding: 17px; }
+  .art-row .pet-cell { width: 60px; height: 60px; }
+  .art-row .pet-cell:nth-child(2) { width: 66px; height: 66px; }
+  .steps { padding: 0 18px 60px; }
+}

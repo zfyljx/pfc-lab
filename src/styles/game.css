@@ -1,0 +1,335 @@
+/* 训练页：顶栏 HUD、难度选择、舞台，以及各款训练各自的部件 */
+
+/* ---------- 顶栏 ---------- */
+.game-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.game-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.game-heading h2 { font-family: "Fredoka", "PingFang SC", sans-serif; font-size: 1.7rem; letter-spacing: -0.02em; margin: 0; }
+.ability-tag { border: 2px solid var(--ink); background: var(--sky); border-radius: 999px; padding: 5px 12px; font-size: 0.8rem; font-weight: 800; }
+
+.hud { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.hud-pill { border: var(--line); border-radius: 999px; background: var(--card); padding: 8px 14px; font-weight: 800; font-size: 0.9rem; white-space: nowrap; }
+.timer-track { width: 96px; height: 11px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; }
+.timer-fill { height: 100%; width: 100%; background: var(--pink); transition: width 0.5s linear; }
+
+/* ---------- 难度 / 模式选择 ---------- */
+.level-row { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+.level-row span { font-weight: 800; font-size: 0.88rem; color: var(--muted); margin-right: 4px; }
+.level { border: 2px solid var(--ink); background: var(--card); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+.level[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* ---------- 舞台 ---------- */
+.stage {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 8px 8px 0 var(--ink);
+  min-height: 430px;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.stage-hint { margin: 0; color: var(--muted); font-weight: 700; text-align: center; }
+.stage-tip {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1rem;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 16px;
+  text-align: center;
+}
+.stage.pig-stage { background: #E9F5D9; padding: 26px 18px 18px; }
+/*
+ * 方格尺寸由 PigGame 通过 --cell 精确给出（已按舞台可用宽高和跳跃留白算过），
+ * 所以这里不再用 width + max-width 估算，整块方格永远不会超出 stage。
+ */
+.pig-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--cell));
+  gap: 2px;
+  justify-content: center;
+}
+
+/* ---------- 虚拟滚动（终极关：一万只动物） ---------- */
+.stage.pig-stage.is-virtual { padding: 14px; }
+.pig-scroll {
+  width: 100%;
+  overflow: auto;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: #E9F5D9;
+  overscroll-behavior: contain;
+}
+.pig-virtual { position: relative; }
+.pig-slot { position: absolute; }
+/* 虚拟滚动的格子由 .pig-slot 定尺寸，角色撑满整格（离开网格后不再是网格项，必须显式给尺寸） */
+.pig-slot .pet-cell { width: 100%; height: 100%; }
+
+/* ---------- 开始前的准备面板（StartGate） ---------- */
+.start-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  max-width: 580px;
+  padding: 8px 0 4px;
+}
+.gate-kicker {
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--butter);
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.gate-title {
+  font-family: "Fredoka", "PingFang SC", sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.gate-hint { margin: 0; color: var(--muted); font-weight: 700; line-height: 1.8; }
+.gate-points {
+  list-style: none;
+  margin: 2px 0 10px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.gate-points li {
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 6px 13px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.start-gate .btn { margin-top: 4px; min-width: 168px; }
+
+/* ---------- 数字泡泡 ---------- */
+.memory-digits { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.digit-bubble {
+  width: 72px;
+  height: 72px;
+  border: var(--line);
+  border-radius: 48% 52% 47% 53%;
+  background: var(--sky);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: grid;
+  place-items: center;
+  font-family: "Fredoka", "PingFang SC", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+.answer-slots { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
+.slot {
+  width: 46px;
+  height: 52px;
+  border: 2px dashed #1d343866;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: "Fredoka", monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.slot.filled { border-style: solid; background: var(--lime); }
+.keypad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; width: 100%; max-width: 450px; }
+.key {
+  border: var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 12px 0;
+  font-weight: 800;
+  font-family: "Fredoka", "PingFang SC", sans-serif;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.key.wide-key { font-size: 0.95rem; background: var(--butter); }
+.key.ok-key { background: var(--lime); }
+.key:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.key:disabled { opacity: 0.55; cursor: default; box-shadow: 2px 2px 0 var(--ink); transform: none; }
+
+/* ---------- 颜色急转弯 ---------- */
+.stroop-prompt { font-weight: 800; color: var(--muted); margin: 0; }
+.stroop-word {
+  font-family: "Fredoka", "PingFang SC", sans-serif;
+  font-size: clamp(3rem, 8vw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+.color-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; max-width: 600px; }
+.color-btn {
+  border: var(--line);
+  border-radius: 18px;
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 15px 6px;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--swatch);
+}
+.color-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+/* ---------- 闪电拍拍 ---------- */
+.bubble-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; max-width: 470px; }
+.bubble {
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+  transition: background 0.12s, transform 0.12s;
+}
+.bubble.lit { background: var(--lilac); transform: scale(1.04); animation: glow 0.75s ease-in-out infinite alternate; }
+.bubble.early { background: var(--pink); }
+@keyframes glow { to { box-shadow: 4px 4px 0 var(--ink), 0 0 0 12px #9c8cff33; } }
+.reaction-readout { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 1.05rem; margin: 0; }
+
+/* “减弱动态效果”下目标泡泡不再呼吸式发光（颜色和放大仍保留，判据不受影响） */
+@media (prefers-reduced-motion: reduce) {
+  .bubble.lit { animation: none; }
+}
+
+/* ---------- 视觉跟踪 ---------- */
+.stage.track-stage { background: #E4F3FB; }
+.track-field {
+  /* content-box：JS 算的边长就是内容区（球的位置按内容区算），2px 描边向外长 */
+  box-sizing: content-box;
+  position: relative;
+  border: var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+}
+.track-ball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--lilac);
+  box-shadow: inset -3px -4px 0 #1d343826;
+  cursor: pointer;
+  will-change: transform;
+}
+.track-ball:disabled { cursor: default; }
+.track-ball.cue { background: var(--lime); box-shadow: 0 0 0 4px var(--ink); }
+.track-ball.picked { background: var(--butter); box-shadow: 0 0 0 4px var(--ink); }
+.track-ball.right { background: var(--lime); box-shadow: 0 0 0 4px var(--ink); }
+.track-ball.wrong { background: var(--pink); box-shadow: 0 0 0 4px var(--ink); }
+.track-ball.missed { background: var(--lime); outline: 3px dashed var(--ink); outline-offset: 4px; }
+
+/* ---------- 舒尔特训练 ---------- */
+.stage.schulte-stage { background: #EFE9FF; }
+.schulte-sub { color: var(--muted); font-weight: 700; font-size: 0.86rem; margin-left: 6px; }
+.next-num {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--lime);
+  border: 2px solid var(--ink);
+  font-size: 1.05rem;
+}
+.schulte-board {
+  /* content-box：JS 算的边长就是内容区（圆盘圆心、方阵间距都按内容区算），2px 描边向外长 */
+  box-sizing: content-box;
+  position: relative;
+  border: var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+}
+.schulte-cell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: var(--line);
+  background: var(--tint, var(--card));
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: "Fredoka", "PingFang SC", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+}
+.schulte-cell.done {
+  opacity: 0.22;
+  box-shadow: none;
+  cursor: default;
+}
+.schulte-cell.wrong { background: var(--pink); animation: shake 0.32s ease; }
+/* 飘动关的位置由 JS 逐帧推进（随机游走 + 碰撞反弹），这里只需要让合成层独立出来 */
+.schulte-cell.float { will-change: transform; }
+
+/* ---------- 舒尔特 · 不规则圆盘（SVG Voronoi 拼块） ---------- */
+.schulte-board.schulte-disc { display: block; overflow: visible; }
+.disc-plate {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.disc-cell { cursor: pointer; outline: none; transition: opacity 0.18s ease; }
+.disc-cell .cell-shape {
+  fill: var(--tint, var(--card));
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.disc-cell .cell-num {
+  fill: var(--ink);
+  font-family: "Fredoka", "PingFang SC", sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+  user-select: none;
+}
+.disc-cell.done { opacity: 0.2; cursor: default; }
+.disc-cell.wrong .cell-shape { fill: var(--pink); }
+.disc-cell.wrong { animation: discShake 0.32s ease; }
+.disc-cell:focus-visible .cell-shape { stroke: var(--lilac); stroke-width: 4; }
+@keyframes discShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* “减弱动态效果”下圆盘关点错时不再抖动。
+   飘动关的方块运动本身就是题目（和「视觉跟踪」的球一样），所以照常运动。 */
+@media (prefers-reduced-motion: reduce) {
+  .disc-cell.wrong { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .stage { min-height: 380px; padding: 24px 14px; }
+  .stage.pig-stage { padding: 10px; }
+  /* 新增的两款训练靠边距换棋盘大小：窄屏上把留白收紧，数字块才够大 */
+  .stage.track-stage,
+  .stage.schulte-stage { padding: 18px 12px; gap: 14px; }
+  .pig-grid { gap: 0; }
+  .hud { margin-left: 0; width: 100%; justify-content: space-between; }
+  .timer-track { flex: 1; max-width: 110px; }
+  .digit-bubble { width: 58px; height: 58px; font-size: 1.7rem; }
+  .key { font-size: 1.1rem; padding: 10px 0; }
+  .color-options { grid-template-columns: repeat(2, 1fr); }
+  .stage-tip { font-size: 0.9rem; }
+  .gate-points li { font-size: 0.8rem; padding: 5px 11px; }
+}

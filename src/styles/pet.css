@@ -1,0 +1,193 @@
+/*
+ * 角色动画：PetCell（垫子 + 影子 + 角色）的一切动作都在这里。
+ * 节奏由 PetCell 传进来的 CSS 变量控制：
+ *   --delay   起跳延迟（秒），每只都不一样
+ *   --period  跳跃周期（秒），每只都不一样
+ *   --blink   眨眼相位（秒）
+ * “没跳起来”的那只：.pet-cell.odd —— 身体使劲往上够，但脚（.pet-feet）不动。
+ */
+
+.pet-cell {
+  position: relative;
+  display: block;
+  /* 舞台方格会通过 --cell 给出确定尺寸；没有 --cell 的地方（首页预览、卡片插画）靠 aspect-ratio */
+  width: var(--cell, auto);
+  height: var(--cell, auto);
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.pet-cell .plate {
+  position: absolute;
+  bottom: 11%;
+  left: 10%;
+  width: 80%;
+  height: 15%;
+  background: #8B6A3F;
+  border-radius: 50%;
+  box-shadow: inset 0 -2px 0 #6b4f2e;
+}
+.pet-cell .shadow {
+  position: absolute;
+  bottom: 15%;
+  left: 23%;
+  width: 54%;
+  height: 9%;
+  background: #1d3438;
+  border-radius: 50%;
+  opacity: 0.28;
+  animation: petShadow var(--period, 1.5s) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+/*
+ * 角色这一层必须是绝对定位：它原本是 92% 高 + 12% 下边距的在流内容，
+ * 会被网格项的 min-height:auto 撑高，把 aspect-ratio 顶掉，导致行高 > 列宽、整块方格溢出 stage。
+ */
+.pet-cell .pet-wrap {
+  position: absolute;
+  left: 4%;
+  top: -2%;
+  width: 92%;
+  height: 92%;
+}
+.pet-cell svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+.pet-cell .pet,
+.pet-cell .pet-feet {
+  transform-origin: 32px 56px;
+  animation: petHop var(--period, 1.5s) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+.pet-cell .ear-l { animation: earL var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell .ear-r { animation: earR var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell .ear-l.flop { animation-name: earLOut; }
+.pet-cell .ear-r.flop { animation-name: earROut; }
+.pet-cell .arm-l { animation: armL var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell .arm-r { animation: armR var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell .foot-l { animation: footL var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell .foot-r { animation: footR var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell .eyes { animation: petBlink var(--blink-period, 3.2s) ease-in-out infinite; animation-delay: var(--blink); }
+
+/* 没跳起来的那只：身体使劲往上够、耳朵和小手也跟着动，但脚始终踩在垫子上 */
+.pet-cell.odd .pet { animation: petTry var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell.odd .pet-feet { animation: none; }
+.pet-cell.odd .shadow { animation: none; transform: scale(1.12); opacity: 0.34; }
+.pet-cell.odd .ear-l { animation: tryEarL var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell.odd .ear-r { animation: tryEarR var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell.odd .ear-l.flop { animation-name: tryEarLOut; }
+.pet-cell.odd .ear-r.flop { animation-name: tryEarROut; }
+.pet-cell.odd .arm-l { animation: tryArmL var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell.odd .arm-r { animation: tryArmR var(--period, 1.5s) ease-in-out infinite; animation-delay: var(--delay); }
+.pet-cell.odd .foot-l,
+.pet-cell.odd .foot-r { animation: none; }
+
+/* 点错了 */
+.pet-cell.wrong .pet-wrap { animation: shake 0.32s ease; filter: grayscale(0.7); }
+.pet-cell:hover .pet-wrap { filter: drop-shadow(0 0 5px #ffffff); }
+
+/* 已经找出来的那只：整格亮起一圈，方便在“要找两只”的关卡里确认进度 */
+.pet-cell.found {
+  background: #d5f36e;
+  border-radius: 26%;
+  box-shadow: inset 0 0 0 2px #1D3438;
+}
+.pet-cell.found .pet-wrap { filter: none; }
+
+/* 正常跳：起跳前压扁 → 离地拉长 → 最高点 → 落地压扁 → 回弹 */
+@keyframes petHop {
+  0%, 100% { transform: translateY(0) scale(1.1, 0.86); }
+  10% { transform: translateY(-4%) scale(0.92, 1.1); }
+  42% { transform: translateY(-30%) scale(1, 1); }
+  70% { transform: translateY(-5%) scale(0.94, 1.07); }
+  82% { transform: translateY(0) scale(1.13, 0.85); }
+  92% { transform: translateY(0) scale(0.98, 1.04); }
+}
+
+/* 离地越高影子越小越淡 */
+@keyframes petShadow {
+  0%, 100% { transform: scale(1.12); opacity: 0.32; }
+  42% { transform: scale(0.55); opacity: 0.14; }
+  82% { transform: scale(1.18); opacity: 0.34; }
+}
+
+@keyframes earL { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-15deg); } 30% { transform: rotate(12deg); } 45% { transform: rotate(-10deg); } 70% { transform: rotate(8deg); } 84% { transform: rotate(-15deg); } }
+@keyframes earR { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(15deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-8deg); } 84% { transform: rotate(15deg); } }
+@keyframes earLOut { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(12deg); } 30% { transform: rotate(-8deg); } 45% { transform: rotate(18deg); } 70% { transform: rotate(-6deg); } 84% { transform: rotate(12deg); } }
+@keyframes earROut { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-12deg); } 30% { transform: rotate(8deg); } 45% { transform: rotate(-18deg); } 70% { transform: rotate(6deg); } 84% { transform: rotate(-12deg); } }
+@keyframes armL { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-18deg); } 42% { transform: rotate(60deg); } 70% { transform: rotate(22deg); } 84% { transform: rotate(-16deg); } }
+@keyframes armR { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(18deg); } 42% { transform: rotate(-60deg); } 70% { transform: rotate(-22deg); } 84% { transform: rotate(16deg); } }
+@keyframes footL { 0%, 100% { transform: rotate(0); } 12% { transform: rotate(-22deg); } 42% { transform: rotate(18deg); } 70% { transform: rotate(-14deg); } 84% { transform: rotate(10deg); } }
+@keyframes footR { 0%, 100% { transform: rotate(0); } 12% { transform: rotate(22deg); } 42% { transform: rotate(-18deg); } 70% { transform: rotate(14deg); } 84% { transform: rotate(-10deg); } }
+/*
+ * 眨眼：闭眼要“压住”一小段时间（88%→93%），否则只是眼睛闪一下，肉眼根本抓不到。
+ * 闭眼时横向略放宽、纵向压扁，看起来像眯眼笑；睁眼后有一个轻微过冲，Q 弹一点。
+ * 周期由每只自己的 --blink-period 决定（2.4s~4.2s），保证任何时刻都有动物在眨。
+ */
+@keyframes petBlink {
+  0%, 82%, 100% { transform: scale(1, 1); }
+  88% { transform: scale(1.14, 0.12); }
+  93% { transform: scale(1.14, 0.1); }
+  97% { transform: scale(1, 1.05); }
+}
+
+/* 使劲但没跳起来：身体只离地一点点，脚不动 */
+@keyframes petTry {
+  0%, 100% { transform: translateY(0) scale(1.05, 0.93); }
+  14% { transform: translateY(-2%) scale(0.98, 1.03); }
+  34% { transform: translateY(-7%) scale(1, 1); }
+  52% { transform: translateY(-1%) scale(1.04, 0.95); }
+  64% { transform: translateY(0) scale(1.08, 0.9); }
+  78% { transform: translateY(0) scale(0.99, 1.02); }
+}
+@keyframes tryEarL { 0%, 100% { transform: rotate(0); } 14% { transform: rotate(-8deg); } 34% { transform: rotate(7deg); } 52% { transform: rotate(-5deg); } 64% { transform: rotate(8deg); } }
+@keyframes tryEarR { 0%, 100% { transform: rotate(0); } 14% { transform: rotate(8deg); } 34% { transform: rotate(-7deg); } 52% { transform: rotate(5deg); } 64% { transform: rotate(-8deg); } }
+@keyframes tryEarLOut { 0%, 100% { transform: rotate(0); } 14% { transform: rotate(7deg); } 34% { transform: rotate(-6deg); } 52% { transform: rotate(9deg); } 64% { transform: rotate(-6deg); } }
+@keyframes tryEarROut { 0%, 100% { transform: rotate(0); } 14% { transform: rotate(-7deg); } 34% { transform: rotate(6deg); } 52% { transform: rotate(-9deg); } 64% { transform: rotate(6deg); } }
+@keyframes tryArmL { 0%, 100% { transform: rotate(0); } 14% { transform: rotate(-10deg); } 34% { transform: rotate(26deg); } 52% { transform: rotate(-8deg); } 64% { transform: rotate(12deg); } }
+@keyframes tryArmR { 0%, 100% { transform: rotate(0); } 14% { transform: rotate(10deg); } 34% { transform: rotate(-26deg); } 52% { transform: rotate(8deg); } 64% { transform: rotate(-12deg); } }
+
+@keyframes shake { 0%, 100% { margin-left: 0; } 25% { margin-left: -4px; } 75% { margin-left: 4px; } }
+
+/*
+ * 虚拟滚动关卡（终极关）同屏有两三百格，装饰性动画会拖慢帧率。
+ * 这里只保留跳跃、影子、“脚层”和眨眼：眨眼是让动物“活着”的最小动作，帧率实测过可接受。
+ * 耳朵 / 小手 / 脚趾先关掉。
+ */
+.is-virtual .pet-cell .ear-l,
+.is-virtual .pet-cell .ear-r,
+.is-virtual .pet-cell .arm-l,
+.is-virtual .pet-cell .arm-r,
+.is-virtual .pet-cell .foot-l,
+.is-virtual .pet-cell .foot-r { animation: none; }
+
+/*
+ * 系统开了“减弱动态效果”时，跳跃、耳朵、小手这些大幅动作全部停掉：
+ * 正常动物定格在空中、脚离地；目标动物身体只抬起一点点、脚踩在垫子上——判据仍然看得出来。
+ * 眨眼幅度极小、又不影响判据，保留它，动物才不会变成一张死图。
+ * （注意：base.css 里不要再用 `* { animation-duration: 0.001ms !important }` 压全局，
+ *   那条规则会把眨眼也压死。）
+ */
+@media (prefers-reduced-motion: reduce) {
+  .pet-cell .pet,
+  .pet-cell .pet-feet { animation: none; transform: translateY(-24%); }
+  .pet-cell .shadow { animation: none; transform: scale(0.6); opacity: 0.16; }
+  .pet-cell.odd .pet { animation: none; transform: translateY(-5%); }
+  .pet-cell.odd .pet-feet { animation: none; transform: none; }
+  .pet-cell.odd .shadow { animation: none; transform: scale(1.12); opacity: 0.34; }
+  .pet-cell .ear-l,
+  .pet-cell .ear-r,
+  .pet-cell.odd .ear-l,
+  .pet-cell.odd .ear-r,
+  .pet-cell .arm-l,
+  .pet-cell .arm-r,
+  .pet-cell.odd .arm-l,
+  .pet-cell.odd .arm-r,
+  .pet-cell .foot-l,
+  .pet-cell .foot-r,
+  .pet-cell.odd .foot-l,
+  .pet-cell.odd .foot-r { animation: none; }
+}

@@ -1,0 +1,27 @@
+# 依赖
+node_modules/
+
+# 构建产物（Vercel 会从源码重新构建，不需要提交）
+dist/
+dist-ssr/
+
+# 本地环境
+.env
+.env.local
+.env.*.local
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# 日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# WorkBuddy 本地数据
+.workbuddy/

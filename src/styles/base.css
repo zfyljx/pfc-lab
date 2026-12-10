@@ -1,0 +1,235 @@
+/* 站点外壳：顶部导航、通用按钮、页面容器、弹窗、路由切换动画 */
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #f3f7f2eb;
+  backdrop-filter: blur(12px);
+  border-bottom: var(--line);
+}
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 800;
+  font-size: 1.18rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+.brand-mark {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border: var(--line);
+  border-radius: 15px 15px 17px 17px;
+  background: var(--lime);
+  box-shadow: 3px 3px 0 var(--ink);
+  flex: none;
+}
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--ink);
+}
+.brand-mark::before { width: 12px; height: 12px; left: 7px; top: 9px; }
+.brand-mark::after { width: 7px; height: 7px; right: 6px; bottom: 7px; }
+
+.site-nav { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+.nav-link {
+  border: 2px solid transparent;
+  background: transparent;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+}
+.nav-link[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--card);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.nav-link:hover { border-color: #1d343855; }
+.header-note { font-size: 0.82rem; color: var(--muted); font-weight: 700; white-space: nowrap; }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: var(--line);
+  border-radius: 999px;
+  padding: 14px 26px;
+  background: var(--card);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.primary { background: var(--pink); }
+.btn.lime { background: var(--lime); }
+.btn.ghost { background: transparent; }
+.btn.small { padding: 10px 18px; font-size: 0.9rem; box-shadow: 3px 3px 0 var(--ink); }
+
+.text-btn {
+  border: 0;
+  background: none;
+  padding: 8px 0;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.text-btn:hover { color: var(--pink-deep); }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
+
+.footer-note { text-align: center; padding: 26px 20px 40px; color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- dialog（AppDialog） ---------- */
+.app-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #1d343888;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.app-dialog {
+  width: min(100%, 440px);
+  /* 内容再多也不许顶出屏幕：超出部分在弹窗内部滚动（兜底用 vh，新浏览器用 dvh） */
+  max-height: calc(100vh - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 3px solid var(--ink);
+  border-radius: 30px;
+  background: var(--card);
+  box-shadow: 10px 10px 0 var(--ink);
+  padding: 30px;
+  text-align: center;
+}
+/* 滚动条收细一点，别抢内容的视觉 */
+.app-dialog::-webkit-scrollbar { width: 8px; }
+.app-dialog::-webkit-scrollbar-thumb { background: #1d343855; border-radius: 99px; }
+.app-dialog::-webkit-scrollbar-track { background: transparent; }
+.app-dialog:focus { outline: none; }
+.app-dialog h3 { font-family: "Fredoka", "PingFang SC", sans-serif; font-size: 2rem; margin: 0 0 8px; }
+.app-dialog p { margin: 0; color: var(--muted); line-height: 1.7; }
+/* 按钮吸在弹窗底部：长内容滚到底也能直接关掉，不用先滚到最后 */
+.dialog-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 12px;
+  background: var(--card);
+  /* 向下延伸同色背景，滚到按钮下方的内容不会从按钮和弹窗底边之间露出来 */
+  box-shadow: 0 30px 0 var(--card);
+}
+
+/* 成绩弹窗里的部件 */
+.result-badge {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border: var(--line);
+  border-radius: 24px;
+  background: var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.result-badge.lose { background: var(--pink); }
+.result-stars { font-size: 2rem; letter-spacing: 0.12em; color: var(--pink-deep); margin: 18px 0 4px; }
+.result-score { font-size: 1.1rem; font-weight: 600; margin-bottom: 0; color: var(--ink); }
+
+/* 玩法说明弹窗 */
+.how-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; text-align: left; }
+.how-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border: var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  background: var(--paper);
+}
+.how-tag {
+  flex: none;
+  border: 2px solid var(--ink);
+  background: var(--sky);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+.how-list strong { display: block; font-size: 1rem; }
+.how-list p { font-size: 0.9rem; line-height: 1.6; margin-top: 2px; }
+
+/* ---------- 过渡 ---------- */
+.view-enter-active,
+.view-leave-active { transition: opacity 0.18s ease, transform 0.18s ease; }
+.view-enter-from { opacity: 0; transform: translateY(8px); }
+.view-leave-to { opacity: 0; transform: translateY(-6px); }
+
+.dialog-enter-active,
+.dialog-leave-active { transition: opacity 0.2s ease; }
+.dialog-enter-active .app-dialog,
+.dialog-leave-active .app-dialog { transition: transform 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.25); }
+.dialog-enter-from,
+.dialog-leave-to { opacity: 0; }
+.dialog-enter-from .app-dialog,
+.dialog-leave-to .app-dialog { transform: translateY(14px) scale(0.96); }
+
+@media (max-width: 960px) {
+  .header-note { display: none; }
+}
+
+@media (max-width: 600px) {
+  .header-inner { padding: 10px 16px; }
+  .brand { font-size: 1.02rem; }
+  .nav-link { padding: 8px 11px; font-size: 0.9rem; }
+  .page { padding: 38px 16px 70px; }
+  .app-dialog { padding: 24px 20px; }
+}
+
+/*
+ * 系统开了“减弱动态效果”时的兜底：UI 过渡一律不再播放。
+ * 注意这里**不**再压动画时长和次数——角色的眨眼要在 pet.css 里单独保留，
+ * 用 `!important` 压成 0.001ms 会让眼睛彻底不眨（动物看起来像死图）。
+ * 需要停掉的大幅动作由各组件自己的 reduced-motion 规则负责。
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+  }
+}

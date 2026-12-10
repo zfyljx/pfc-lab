@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F3F7F2">
+<title>脑泡泡实验室 · 前额叶日常训练</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F7F2;
+  --card:#FFFFFF;
+  --ink:#1D3438;
+  --muted:#5F777A;
+  --pink:#FF91A7;
+  --pink-deep:#C64C68;
+  --lilac:#9C8CFF;
+  --lime:#D5F36E;
+  --sky:#9BDCF5;
+  --butter:#FFDE85;
+  --line:2px solid var(--ink);
+  --hard-shadow:5px 5px 0 var(--ink);
+  --radius-lg:28px;
+  --radius-md:18px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:radial-gradient(#1d343812 1px,transparent 1px);
+  background-size:22px 22px;
+  font-family:"Nunito","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;z-index:-1;width:520px;height:520px;right:-180px;top:-180px;
+  background:radial-gradient(circle,#d5f36e55,transparent 68%);pointer-events:none;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- shared chrome ---------- */
+.site-header{
+  position:sticky;top:0;z-index:30;
+  background:#f3f7f2eb;backdrop-filter:blur(12px);
+  border-bottom:var(--line);
+}
+.header-inner{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.18rem;letter-spacing:-.02em;white-space:nowrap}
+.brand-mark{
+  position:relative;width:38px;height:38px;border:var(--line);border-radius:15px 15px 17px 17px;
+  background:var(--lime);box-shadow:3px 3px 0 var(--ink);flex:none;
+}
+.brand-mark::before,.brand-mark::after{content:"";position:absolute;border-radius:50%;background:var(--card);border:2px solid var(--ink)}
+.brand-mark::before{width:12px;height:12px;left:7px;top:9px}
+.brand-mark::after{width:7px;height:7px;right:6px;bottom:7px}
+.site-nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav-link{
+  border:2px solid transparent;background:transparent;border-radius:999px;
+  padding:9px 16px;font-weight:700;cursor:pointer;
+}
+.nav-link[aria-current="page"]{border-color:var(--ink);background:var(--card);box-shadow:2px 2px 0 var(--ink)}
+.nav-link:hover{border-color:#1d343855}
+.header-note{font-size:.82rem;color:var(--muted);font-weight:700;white-space:nowrap}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:var(--line);border-radius:999px;padding:14px 26px;background:var(--card);
+  box-shadow:4px 4px 0 var(--ink);font-weight:800;cursor:pointer;
+  transition:transform .14s ease,box-shadow .14s ease;
+}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.primary{background:var(--pink)}
+.btn.lime{background:var(--lime)}
+.btn.ghost{background:transparent}
+.btn.small{padding:10px 18px;font-size:.9rem;box-shadow:3px 3px 0 var(--ink)}
+.text-btn{border:0;background:none;padding:8px 0;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.text-btn:hover{color:var(--pink-deep)}
+
+.page{max-width:1180px;margin:0 auto;padding:56px 24px 96px}
+
+/* ---------- home ---------- */
+.hero{max-width:1180px;margin:0 auto;padding:66px 24px 34px;display:grid;grid-template-columns:1.05fr .95fr;gap:58px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:.92rem;color:var(--muted)}
+.eyebrow .beacon{width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--ink);box-shadow:0 0 0 4px #d5f36e55}
+.hero h1{
+  font-family:"Fredoka","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:clamp(2.8rem,5.6vw,4.7rem);line-height:1.12;letter-spacing:-.035em;
+  font-weight:700;margin:18px 0 20px;
+}
+.hero-lead{max-width:30em;color:var(--muted);font-size:1.08rem;line-height:1.85;margin:0 0 30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-foot{margin-top:28px;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hero-foot .spark{color:var(--pink-deep);font-weight:800}
+
+.hero-visual{position:relative;padding:12px 16px 20px 0}
+.preview-card{
+  position:relative;background:var(--card);border:3px solid var(--ink);border-radius:32px;
+  padding:18px;box-shadow:10px 10px 0 var(--ink);transform:rotate(-1.4deg);
+}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:13px;margin-bottom:14px;border-bottom:2px dashed #1d343830}
+.preview-title{font-weight:800;font-size:.98rem}
+.preview-title span{color:var(--muted);font-weight:600}
+.preview-status{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:5px 10px;background:var(--lime)}
+.preview-status i{width:8px;height:8px;border-radius:50%;background:var(--ink);display:block}
+.preview-grid{background:#E9F5D9;border-radius:20px;padding:14px;display:grid;grid-template-columns:repeat(9,1fr);gap:3px}
+.float-chip{
+  position:absolute;z-index:2;background:var(--card);border:var(--line);border-radius:14px;
+  box-shadow:4px 4px 0 var(--ink);padding:9px 13px;font-weight:800;font-size:.82rem;white-space:nowrap;
+}
+.float-chip b{font-family:"IBM Plex Mono",monospace;font-size:.95rem}
+.chip-a{top:-14px;right:-4px;transform:rotate(5deg);background:var(--sky)}
+.chip-b{bottom:12px;left:-18px;transform:rotate(-6deg);background:var(--butter)}
+.chip-c{bottom:-20px;right:44px;transform:rotate(3deg);background:#fff}
+
+.steps{max-width:1180px;margin:0 auto;padding:0 24px 88px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step-num{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:.82rem;color:var(--pink-deep)}
+.step h3{font-size:1.08rem;margin:8px 0 6px}
+.step p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+
+.trainings{max-width:1180px;margin:0 auto;padding:8px 24px 84px;scroll-margin-top:84px}
+.steps{scroll-margin-top:84px}
+.trainings .page-head{margin-bottom:22px}
+.art-row{display:flex;align-items:flex-end;justify-content:center;gap:6px;position:relative;z-index:1}
+.art-pet{width:74px;height:74px;display:block}
+.art-pet svg{width:100%;height:100%;display:block}
+.art-pet:nth-child(2){width:82px;height:82px}
+
+/* ---------- selection ---------- */
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin-bottom:26px}
+.page-head h2{font-family:"Fredoka","PingFang SC",sans-serif;font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.03em;margin:12px 0 6px;line-height:1.15}
+.page-head p{margin:0;color:var(--muted)}
+.back-line{margin-right:auto}
+.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.filter{border:var(--line);background:var(--card);border-radius:999px;padding:8px 17px;font-weight:700;cursor:pointer}
+.filter[aria-pressed="true"]{background:var(--ink);color:#fff}
+.training-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.training-card{
+  grid-column:span 3;border:var(--line);border-radius:var(--radius-lg);background:var(--card);
+  box-shadow:6px 6px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;
+  text-align:left;padding:0;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;
+}
+.training-card.wide{grid-column:span 4}
+.training-card.narrow{grid-column:span 2}
+.training-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.training-card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.card-art{height:146px;background:var(--tint);border-bottom:var(--line);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-art::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;border:2px dashed #1d343822;right:-50px;top:-70px}
+.card-art svg{position:relative;z-index:1}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-kind{font-size:.79rem;font-weight:800;color:var(--pink-deep);letter-spacing:.02em}
+.card-title{font-family:"Fredoka","PingFang SC",sans-serif;font-size:1.55rem;font-weight:700;letter-spacing:-.02em}
+.card-desc{margin:0;color:var(--muted);line-height:1.7;font-size:.94rem;max-width:34em}
+.card-meta{margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);font-weight:700}
+.card-meta .best{color:var(--ink)}
+.card-go{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:var(--line);border-radius:50%;background:var(--lime);box-shadow:3px 3px 0 var(--ink);font-weight:900;font-size:1.1rem;flex:none}
+
+/* ---------- game ---------- */
+.game-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.game-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.game-heading h2{font-family:"Fredoka","PingFang SC",sans-serif;font-size:1.7rem;letter-spacing:-.02em;margin:0}
+.ability-tag{border:2px solid var(--ink);background:var(--sky);border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:800}
+.hud{margin-left:auto;display:flex;align-items:center;gap:10px}
+.hud-pill{border:var(--line);border-radius:999px;background:var(--card);padding:8px 14px;font-weight:800;font-size:.9rem;white-space:nowrap}
+.hud-pill.danger{background:var(--pink)}
+.timer-track{width:96px;height:11px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden}
+.timer-fill{height:100%;width:100%;background:var(--pink);transition:width .5s linear}
+.level-row{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.level-row span{font-weight:800;font-size:.88rem;color:var(--muted);margin-right:4px}
+.level{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:700;font-size:.85rem;cursor:pointer}
+.level[aria-pressed="true"]{background:var(--ink);color:#fff}
+.animal-pick{
+  display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);background:var(--card);
+  border-radius:999px;padding:5px 14px 5px 6px;font-weight:800;font-size:.86rem;cursor:pointer;
+}
+.animal-pick svg{width:30px;height:30px;display:block}
+.animal-pick[aria-pressed="true"]{background:var(--lime);box-shadow:3px 3px 0 var(--ink)}
+.stage-tip{
+  margin:0;font-weight:800;font-size:1rem;background:var(--card);border:2px solid var(--ink);
+  border-radius:999px;padding:7px 16px;
+}
+.stage{
+  background:var(--card);border:3px solid var(--ink);border-radius:30px;box-shadow:8px 8px 0 var(--ink);
+  min-height:430px;padding:30px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+}
+.stage-hint{margin:0;color:var(--muted);font-weight:700;text-align:center}
+.stage.pig-stage{background:#E9F5D9;padding:18px}
+.pig-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:2px;width:100%;max-width:880px}
+
+/* ---------- 角色：垫子、影子、Q 弹跳跃 ---------- */
+.pet-cell{position:relative;aspect-ratio:1;border:0;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer}
+.pet-cell .plate{position:absolute;bottom:11%;width:80%;height:15%;background:#8B6A3F;border-radius:50%;box-shadow:inset 0 -2px 0 #6b4f2e}
+.pet-cell .shadow{
+  position:absolute;bottom:15%;width:54%;height:9%;background:#1d3438;border-radius:50%;opacity:.28;
+  animation:petShadow 1.5s ease-in-out infinite;animation-delay:var(--delay);
+}
+.pet-cell .pet-wrap{position:relative;width:92%;height:92%;margin-bottom:12%}
+.pet-cell svg{width:100%;height:100%;display:block;overflow:visible}
+.pet-cell .pet{transform-origin:32px 56px;animation:petHop 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell .pet-feet{transform-origin:32px 56px;animation:petHop 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell .ear-l{animation:earL 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell .ear-r{animation:earR 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell .ear-l.flop{animation-name:earLOut}
+.pet-cell .ear-r.flop{animation-name:earROut}
+.pet-cell .arm-l{animation:armL 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell .arm-r{animation:armR 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell .foot-l{animation:footL 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell .foot-r{animation:footR 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell .eyes{animation:petBlink 4.6s ease-in-out infinite;animation-delay:var(--blink)}
+/* 没跳起来的那只：身体使劲往上够、耳朵和小手也跟着动，但脚始终踩在垫子上 */
+.pet-cell.odd .pet{animation:petTry 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell.odd .pet-feet{animation:none}
+.pet-cell.odd .shadow{animation:none;transform:scale(1.12);opacity:.34}
+.pet-cell.odd .ear-l{animation:tryEarL 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell.odd .ear-r{animation:tryEarR 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell.odd .ear-l.flop{animation-name:tryEarLOut}
+.pet-cell.odd .ear-r.flop{animation-name:tryEarROut}
+.pet-cell.odd .arm-l{animation:tryArmL 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell.odd .arm-r{animation:tryArmR 1.5s ease-in-out infinite;animation-delay:var(--delay)}
+.pet-cell.odd .foot-l,.pet-cell.odd .foot-r{animation:none}
+.pet-cell.wrong .pet-wrap{animation:shake .32s ease;filter:grayscale(.7)}
+.pet-cell:hover .pet-wrap{filter:drop-shadow(0 0 5px #ffffff)}
+
+@keyframes petHop{
+  0%,100%{transform:translateY(0) scale(1.1,.86)}
+  10%{transform:translateY(-4%) scale(.92,1.1)}
+  42%{transform:translateY(-30%) scale(1,1)}
+  70%{transform:translateY(-5%) scale(.94,1.07)}
+  82%{transform:translateY(0) scale(1.13,.85)}
+  92%{transform:translateY(0) scale(.98,1.04)}
+}
+@keyframes petShadow{
+  0%,100%{transform:scale(1.12);opacity:.32}
+  42%{transform:scale(.55);opacity:.14}
+  82%{transform:scale(1.18);opacity:.34}
+}
+@keyframes earL{0%,100%{transform:rotate(0)}10%{transform:rotate(-15deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-10deg)}70%{transform:rotate(8deg)}84%{transform:rotate(-15deg)}}
+@keyframes earR{0%,100%{transform:rotate(0)}10%{transform:rotate(15deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(10deg)}70%{transform:rotate(-8deg)}84%{transform:rotate(15deg)}}
+@keyframes earLOut{0%,100%{transform:rotate(0)}10%{transform:rotate(12deg)}30%{transform:rotate(-8deg)}45%{transform:rotate(18deg)}70%{transform:rotate(-6deg)}84%{transform:rotate(12deg)}}
+@keyframes earROut{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-18deg)}70%{transform:rotate(6deg)}84%{transform:rotate(-12deg)}}
+@keyframes armL{0%,100%{transform:rotate(0)}10%{transform:rotate(-18deg)}42%{transform:rotate(60deg)}70%{transform:rotate(22deg)}84%{transform:rotate(-16deg)}}
+@keyframes armR{0%,100%{transform:rotate(0)}10%{transform:rotate(18deg)}42%{transform:rotate(-60deg)}70%{transform:rotate(-22deg)}84%{transform:rotate(16deg)}}
+@keyframes footL{0%,100%{transform:rotate(0)}12%{transform:rotate(-22deg)}42%{transform:rotate(18deg)}70%{transform:rotate(-14deg)}84%{transform:rotate(10deg)}}
+@keyframes footR{0%,100%{transform:rotate(0)}12%{transform:rotate(22deg)}42%{transform:rotate(-18deg)}70%{transform:rotate(14deg)}84%{transform:rotate(-10deg)}}
+@keyframes petBlink{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(.1)}96%{transform:scaleY(1)}}
+/* 使劲但没跳起来：身体只离地一点点，脚不动 */
+@keyframes petTry{
+  0%,100%{transform:translateY(0) scale(1.05,.93)}
+  14%{transform:translateY(-2%) scale(.98,1.03)}
+  34%{transform:translateY(-7%) scale(1,1)}
+  52%{transform:translateY(-1%) scale(1.04,.95)}
+  64%{transform:translateY(0) scale(1.08,.9)}
+  78%{transform:translateY(0) scale(.99,1.02)}
+}
+@keyframes tryEarL{0%,100%{transform:rotate(0)}14%{transform:rotate(-8deg)}34%{transform:rotate(7deg)}52%{transform:rotate(-5deg)}64%{transform:rotate(8deg)}}
+@keyframes tryEarR{0%,100%{transform:rotate(0)}14%{transform:rotate(8deg)}34%{transform:rotate(-7deg)}52%{transform:rotate(5deg)}64%{transform:rotate(-8deg)}}
+@keyframes tryEarLOut{0%,100%{transform:rotate(0)}14%{transform:rotate(7deg)}34%{transform:rotate(-6deg)}52%{transform:rotate(9deg)}64%{transform:rotate(-6deg)}}
+@keyframes tryEarROut{0%,100%{transform:rotate(0)}14%{transform:rotate(-7deg)}34%{transform:rotate(6deg)}52%{transform:rotate(-9deg)}64%{transform:rotate(6deg)}}
+@keyframes tryArmL{0%,100%{transform:rotate(0)}14%{transform:rotate(-10deg)}34%{transform:rotate(26deg)}52%{transform:rotate(-8deg)}64%{transform:rotate(12deg)}}
+@keyframes tryArmR{0%,100%{transform:rotate(0)}14%{transform:rotate(10deg)}34%{transform:rotate(-26deg)}52%{transform:rotate(8deg)}64%{transform:rotate(-12deg)}}
+@keyframes shake{0%,100%{margin-left:0}25%{margin-left:-4px}75%{margin-left:4px}}
+
+.memory-digits{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.digit-bubble{
+  width:72px;height:72px;border:var(--line);border-radius:48% 52% 47% 53%;background:var(--sky);
+  box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;
+  font-family:"Fredoka","PingFang SC",sans-serif;font-size:2.1rem;font-weight:700;
+}
+.answer-slots{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.slot{width:46px;height:52px;border:2px dashed #1d343866;border-radius:12px;display:grid;place-items:center;font-family:"Fredoka",monospace;font-size:1.5rem;font-weight:700}
+.slot.filled{border-style:solid;background:var(--lime)}
+.keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;width:100%;max-width:450px}
+.key{border:var(--line);border-radius:14px;background:var(--card);box-shadow:3px 3px 0 var(--ink);padding:12px 0;font-weight:800;font-family:"Fredoka","PingFang SC",sans-serif;font-size:1.25rem;cursor:pointer}
+.key.wide-key{font-size:.95rem;background:var(--butter)}
+.key.ok-key{background:var(--lime)}
+.key:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+.stroop-prompt{font-weight:800;color:var(--muted);margin:0}
+.stroop-word{font-family:"Fredoka","PingFang SC",sans-serif;font-size:clamp(3rem,8vw,5.4rem);font-weight:700;letter-spacing:.04em;margin:0}
+.color-options{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:600px}
+.color-btn{border:var(--line);border-radius:18px;box-shadow:3px 3px 0 var(--ink);padding:15px 6px;font-weight:800;cursor:pointer;background:var(--swatch)}
+.color-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+.bubble-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:470px}
+.bubble{aspect-ratio:1;border:3px solid var(--ink);border-radius:50%;background:var(--card);box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:background .12s,transform .12s}
+.bubble.lit{background:var(--lilac);transform:scale(1.04);animation:glow .75s ease-in-out infinite alternate}
+.bubble.early{background:var(--pink)}
+@keyframes glow{to{box-shadow:4px 4px 0 var(--ink),0 0 0 12px #9c8cff33}}
+.reaction-readout{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:1.05rem}
+
+/* ---------- result dialog ---------- */
+.result-overlay{position:fixed;inset:0;z-index:60;background:#1d343888;display:grid;place-items:center;padding:20px}
+.result-card{
+  width:min(100%,440px);border:3px solid var(--ink);border-radius:30px;background:var(--card);
+  box-shadow:10px 10px 0 var(--ink);padding:30px;text-align:center;
+}
+.result-badge{width:72px;height:72px;margin:0 auto 16px;border:var(--line);border-radius:24px;background:var(--lime);display:grid;place-items:center;font-size:2rem;box-shadow:4px 4px 0 var(--ink)}
+.result-card h3{font-family:"Fredoka","PingFang SC",sans-serif;font-size:2rem;margin:0 0 8px}
+.result-card p{margin:0;color:var(--muted);line-height:1.7}
+.result-stars{font-size:2rem;letter-spacing:.12em;color:var(--pink-deep);margin:18px 0 4px}
+.result-score{font-size:1.1rem;font-weight:600;margin-bottom:22px}
+.result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.footer-note{text-align:center;padding:26px 20px 40px;color:var(--muted);font-size:.85rem}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;gap:48px;padding-top:48px}
+  .hero-visual{max-width:600px;width:100%}
+  .training-grid{grid-template-columns:repeat(2,1fr)}
+  .training-card,.training-card.wide,.training-card.narrow{grid-column:span 1}
+  .steps{grid-template-columns:1fr;gap:18px}
+  .header-note{display:none}
+}
+@media(max-width:600px){
+  .header-inner{padding:10px 16px}
+  .brand{font-size:1.02rem}
+  .nav-link{padding:8px 11px;font-size:.9rem}
+  .hero{padding:40px 18px 20px;gap:42px}
+  .hero h1{font-size:2.7rem}
+  .hero-visual{padding:0 8px 18px 0}
+  .preview-card{transform:none;box-shadow:6px 6px 0 var(--ink);padding:13px}
+  .preview-grid{padding:10px;gap:1px}
+  .chip-a{right:-2px;top:-26px}
+  .chip-b{left:-4px}
+  .chip-c{right:14px}
+  .page{padding:38px 16px 70px}
+  .trainings{padding:8px 16px 60px}
+  .art-pet{width:56px;height:56px}
+  .art-pet:nth-child(2){width:62px;height:62px}
+  .card-art{height:120px}
+  .training-grid{grid-template-columns:1fr;gap:16px}
+  .card-body{padding:17px}
+  .stage{min-height:380px;padding:24px 14px}
+  .stage.pig-stage{padding:10px}
+  .pig-grid{gap:0}
+  .hud{margin-left:0;width:100%;justify-content:space-between}
+  .timer-track{flex:1;max-width:110px}
+  .digit-bubble{width:58px;height:58px;font-size:1.7rem}
+  .key{font-size:1.1rem;padding:10px 0}
+  .color-options{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .pet-cell .pet,.pet-cell .pet-feet{animation:none;transform:translateY(-24%)}
+  .pet-cell .shadow{animation:none;transform:scale(.6);opacity:.16}
+  .pet-cell.odd .pet{transform:translateY(-5%)}
+  .pet-cell.odd .pet-feet{transform:none}
+  .pet-cell.odd .shadow{transform:scale(1.12);opacity:.34}
+  .pet-cell .ear-l,.pet-cell .ear-r,.pet-cell .arm-l,.pet-cell .arm-r,.pet-cell .foot-l,.pet-cell .foot-r,.pet-cell .eyes{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>脑泡泡实验室</div>
+    <nav class="site-nav" aria-label="主导航">
+      <button class="nav-link" data-go="home" aria-current="page">首页</button>
+      <button class="nav-link" data-scroll="#trainings">训练清单</button>
+    </nav>
+    <span class="header-note">每天 5 分钟，练一点点</span>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 首页 ============ -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="beacon" aria-hidden="true"></span>前额叶日常训练 · 四款小游戏</span>
+        <h1>给大脑一点<br>刚刚好的难度。</h1>
+        <p class="hero-lead">小猪、小鸡、小猫、小狗一起跳，只有一只怎么使劲都没离开垫子。找出它，记住一串数字，或者比一比谁反应更快。选一个，马上开练。</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-scroll="#trainings">选一个训练</button>
+          <button class="btn ghost" id="how-btn">看看怎么玩</button>
+        </div>
+        <p class="hero-foot"><span class="spark" aria-hidden="true">✦</span>不用注册，成绩会留在这台设备上。</p>
+      </div>
+
+      <div class="hero-visual" aria-label="训练界面预览：找出没有跳起来的那只小动物">
+        <div class="preview-card">
+          <div class="preview-head">
+            <div class="preview-title">谁没跳起来 <span>· 注意力</span></div>
+            <div class="preview-status"><i aria-hidden="true"></i> ONLINE</div>
+          </div>
+          <div class="preview-grid" id="preview-grid" aria-hidden="true"></div>
+        </div>
+        <div class="float-chip chip-a">专注 <b>92%</b></div>
+        <div class="float-chip chip-b">反应 <b>0.42s</b></div>
+        <div class="float-chip chip-c">今日训练 <b>4 分钟</b></div>
+      </div>
+    </div>
+
+    <section class="trainings" id="trainings" aria-labelledby="trainings-title">
+      <div class="page-head">
+        <div>
+          <h2 id="trainings-title">挑一个，开始练</h2>
+          <p>每款训练 1–3 分钟，练完就能看到这次的成绩。</p>
+        </div>
+      </div>
+      <div class="filter-row" role="group" aria-label="按能力筛选训练">
+        <button class="filter" data-filter="all" aria-pressed="true">全部</button>
+        <button class="filter" data-filter="attention" aria-pressed="false">注意力</button>
+        <button class="filter" data-filter="memory" aria-pressed="false">记忆力</button>
+        <button class="filter" data-filter="control" aria-pressed="false">抑制力</button>
+        <button class="filter" data-filter="speed" aria-pressed="false">反应力</button>
+      </div>
+      <div class="training-grid" id="training-grid"></div>
+    </section>
+
+    <div class="steps" id="steps">
+      <div class="step"><div class="step-num">01 / 选</div><h3>挑一块想练的</h3><p>注意力、记忆力、抑制力、反应速度，每次只练一件事。</p></div>
+      <div class="step"><div class="step-num">02 / 玩</div><h3>用一两分钟完成</h3><p>规则都在页面上，点开就能开始，不用提前准备。</p></div>
+      <div class="step"><div class="step-num">03 / 看</div><h3>看看这次的结果</h3><p>成绩记在本地，下次回来还能接着挑战自己。</p></div>
+    </div>
+    <p class="footer-note">脑泡泡实验室 · 把前额叶训练做成每天的小游戏</p>
+  </section>
+
+  <!-- ============ 游戏 ============ -->
+  <section id="view-game" class="view page" hidden>
+    <div class="game-top">
+      <button class="text-btn" data-back-list>← 训练清单</button>
+      <div class="game-heading"><span class="ability-tag" id="game-tag"></span><h2 id="game-title"></h2></div>
+      <div class="hud">
+        <div class="hud-pill" id="hud-round">—</div>
+        <div class="timer-track" id="timer-track" aria-hidden="true"><div class="timer-fill" id="timer-fill"></div></div>
+        <div class="hud-pill mono" id="hud-timer">—</div>
+      </div>
+    </div>
+    <div class="level-row" id="animal-row" hidden>
+      <span>伙伴</span>
+      <button class="animal-pick" data-animal="pig" aria-pressed="true">小猪</button>
+      <button class="animal-pick" data-animal="chick" aria-pressed="false">小鸡</button>
+      <button class="animal-pick" data-animal="cat" aria-pressed="false">小猫</button>
+      <button class="animal-pick" data-animal="dog" aria-pressed="false">小狗</button>
+    </div>
+    <div class="level-row" id="level-row" hidden>
+      <span>难度</span>
+      <button class="level" data-level="easy" aria-pressed="false">轻松</button>
+      <button class="level" data-level="normal" aria-pressed="true">进阶</button>
+      <button class="level" data-level="hard" aria-pressed="false">挑战</button>
+    </div>
+    <div class="stage" id="stage" aria-live="off"></div>
+  </section>
+</main>
+
+<div class="result-overlay" id="result-overlay" hidden>
+  <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-desc">
+    <div class="result-badge" id="result-badge" aria-hidden="true">★</div>
+    <h3 id="result-title"></h3>
+    <p id="result-desc"></p>
+    <div class="result-stars" id="result-stars" aria-label="本次评价"></div>
+    <p class="result-score mono" id="result-score"></p>
+    <div class="result-actions">
+      <button class="btn primary small" id="again-btn">再来一次</button>
+      <button class="btn ghost small" id="select-btn">换个训练</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = (sel, root=document) => root.querySelector(sel);
+  const views = { home:$("#view-home"), game:$("#view-game") };
+  const stage = $("#stage");
+  const overlay = $("#result-overlay");
+
+  const state = { view:"home", game:null, level:"normal", animal:"pig", interval:null, timeouts:[], remaining:0 };
+  const pigLevels = {
+    easy:{cols:8,rows:8,seconds:25,label:"轻松"},
+    normal:{cols:9,rows:10,seconds:18,label:"进阶"},
+    hard:{cols:10,rows:12,seconds:14,label:"挑战"}
+  };
+  const animalNames={pig:"小猪",chick:"小鸡",cat:"小猫",dog:"小狗"};
+  const gameInfo = {
+    pig:{title:"谁没跳起来",tag:"注意力",hint:"找到那只脚还踩在垫子上的小动物"},
+    memory:{title:"数字泡泡",tag:"工作记忆",hint:"记住数字，再按顺序点出来"},
+    stroop:{title:"颜色急转弯",tag:"抑制控制",hint:"点字本身的颜色，不要读字"},
+    reaction:{title:"闪电拍拍",tag:"反应速度",hint:"泡泡亮起来就拍"}
+  };
+
+  function clearTimers(){
+    if(state.interval){clearInterval(state.interval);state.interval=null;}
+    state.timeouts.forEach(clearTimeout);
+    state.timeouts=[];
+  }
+  function later(fn,ms){ const id=setTimeout(fn,ms); state.timeouts.push(id); return id; }
+  function setHud(round,time){ $("#hud-round").textContent=round; $("#hud-timer").textContent=time; }
+  function setTimerBar(ratio){
+    $("#timer-fill").style.width=Math.max(0,Math.min(1,ratio))*100+"%";
+    $("#timer-track").hidden = ratio===null;
+  }
+  function countdown(seconds,onTick,onEnd){
+    let left=seconds;
+    state.remaining=left;
+    onTick(left);
+    state.interval=setInterval(function(){
+      left--;
+      state.remaining=left;
+      onTick(Math.max(0,left));
+      if(left<=0){ clearInterval(state.interval);state.interval=null; onEnd(); }
+    },1000);
+  }
+
+  function showView(name){
+    clearTimers();
+    Object.keys(views).forEach(k=>views[k].hidden=(k!==name));
+    state.view=name;
+    document.querySelectorAll(".nav-link").forEach(b=>b.setAttribute("aria-current",b.dataset.go===name?"page":"false"));
+    overlay.hidden=true;
+    state.game=null;
+    stage.onclick=null;
+    window.scrollTo(0,0);
+  }
+
+  function getBest(type){
+    try{ return JSON.parse(localStorage.getItem("pfc-lab-best")||"{}")[type]; }
+    catch(e){ return undefined; }
+  }
+  function saveBest(type,value,lowerBetter){
+    const prev=getBest(type);
+    if(prev===undefined || (lowerBetter ? value<prev : value>prev)){
+      const all={};
+      try{ Object.assign(all,JSON.parse(localStorage.getItem("pfc-lab-best")||"{}")); }catch(e){}
+      all[type]=value;
+      try{ localStorage.setItem("pfc-lab-best",JSON.stringify(all)); }catch(e){}
+    }
+    updateBestLabels();
+  }
+  function updateBestLabels(){
+    const labels={
+      pig: v=>"最佳 "+v+" 分",
+      memory: v=>"最佳 "+v+" 轮",
+      stroop: v=>"最佳 "+v+"/12",
+      reaction: v=>"最佳 "+v+" ms"
+    };
+    document.querySelectorAll("[data-best]").forEach(el=>{
+      const v=getBest(el.dataset.best);
+      el.textContent = v===undefined ? "" : labels[el.dataset.best](v);
+    });
+  }
+
+  function showResult(opt){
+    clearTimers();
+    stage.onclick=null;
+    $("#result-title").textContent=opt.title;
+    $("#result-desc").textContent=opt.desc;
+    $("#result-stars").textContent="★".repeat(opt.stars)+"☆".repeat(3-opt.stars);
+    $("#result-stars").setAttribute("aria-label",opt.stars+" 星，共 3 星");
+    $("#result-score").textContent=opt.score;
+    $("#result-badge").textContent=opt.win?"★":"↻";
+    $("#result-badge").style.background=opt.win?"var(--lime)":"var(--pink)";
+    overlay.hidden=false;
+    $("#again-btn").focus();
+    if(opt.save) opt.save();
+  }
+
+  // ---------- 四个小动物角色（耳朵、小手、小脚、眼睛都是独立可动部件） ----------
+  const INK="#1D3438";
+  const SW='stroke="'+INK+'" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+  const TONES={
+    pig:{body:["#FFC7D6","#FFB8CA","#FFD5E0"],dark:"#FF9DB6"},
+    chick:{body:["#FFE27A","#FFD95C","#FFEB9E"],dark:"#FFC63D"},
+    cat:{body:["#FFD6B0","#FFC89C","#FFE4CC"],dark:"#F5B183"},
+    dog:{body:["#F3C99E","#EBB987","#F8D9B8"],dark:"#C98B5E"}
+  };
+  function part(cls,ox,oy,inner){
+    return '<g class="'+cls+'" style="transform-origin:'+ox+'px '+oy+'px">'+inner+'</g>';
+  }
+  function eyesAt(y){
+    return '<g class="eyes" style="transform-origin:32px '+y+'px">'+
+      '<ellipse cx="25" cy="'+y+'" rx="3.4" ry="3.9" fill="'+INK+'"/><circle cx="26.3" cy="'+(y-1.5)+'" r="1.4" fill="#fff"/><circle cx="24" cy="'+(y+1.5)+'" r=".75" fill="#fff"/>'+
+      '<ellipse cx="39" cy="'+y+'" rx="3.4" ry="3.9" fill="'+INK+'"/><circle cx="40.3" cy="'+(y-1.5)+'" r="1.4" fill="#fff"/><circle cx="38" cy="'+(y+1.5)+'" r=".75" fill="#fff"/>'+
+      '</g>';
+  }
+  function blushAt(y){
+    return '<ellipse cx="18.6" cy="'+y+'" rx="3.4" ry="2.1" fill="#FF7F9E" opacity=".55"/>'+
+           '<ellipse cx="45.4" cy="'+y+'" rx="3.4" ry="2.1" fill="#FF7F9E" opacity=".55"/>';
+  }
+  // 四种动物四种脚：小猪是分叉的小蹄子，小鸡是橙色三趾爪，小猫是奶白小圆爪，小狗是棕色三瓣肉垫爪
+  function feet(kind,pal){
+    let l="",r="";
+    if(kind==="chick"){
+      const claw=function(cx){
+        const d="M"+cx+" 49.6 L"+cx+" 54.4 M"+cx+" 54.4 L"+(cx-5.4)+" 58.4 M"+cx+" 54.4 L"+cx+" 59.8 M"+cx+" 54.4 L"+(cx+5.4)+" 58.4";
+        return '<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="5.6" stroke-linecap="round"/>'+
+               '<path d="'+d+'" fill="none" stroke="#FF9A3C" stroke-width="2.4" stroke-linecap="round"/>';
+      };
+      l=claw(24); r=claw(40);
+    }else if(kind==="cat"){
+      const paw=function(cx){
+        return '<ellipse cx="'+cx+'" cy="55.6" rx="6.2" ry="4.3" fill="#FFF7EE" '+SW+'/>'+
+               '<path d="M'+(cx-2.3)+' 57 v2.2M'+(cx+2.3)+' 57 v2.2" fill="none" stroke="'+INK+'" stroke-width="1.5" stroke-linecap="round"/>';
+      };
+      l=paw(24); r=paw(40);
+    }else if(kind==="dog"){
+      const paw=function(cx){
+        return '<path d="M'+(cx-6.6)+' 55.2 C'+(cx-6.6)+' 49.4 '+(cx+6.6)+' 49.4 '+(cx+6.6)+' 55.2 C'+(cx+6.6)+' 59.4 '+(cx+4)+' 60.4 '+(cx+2.6)+' 58.4 C'+(cx+1.3)+' 60.4 '+(cx-1.3)+' 60.4 '+(cx-2.6)+' 58.4 C'+(cx-4)+' 60.4 '+(cx-6.6)+' 59.4 '+(cx-6.6)+' 55.2Z" fill="'+pal.dark+'" '+SW+'/>'+
+               '<path d="M'+(cx-2.6)+' 55 v3.2M'+(cx+2.6)+' 55 v3.2" fill="none" stroke="'+INK+'" stroke-width="1.5" stroke-linecap="round"/>';
+      };
+      l=paw(24); r=paw(40);
+    }else{
+      const hoof=function(cx){
+        return '<path d="M'+(cx-6.4)+' 59.6 L'+(cx-6.4)+' 55 C'+(cx-6.4)+' 49.2 '+(cx+6.4)+' 49.2 '+(cx+6.4)+' 55 L'+(cx+6.4)+' 59.6 L'+(cx+1.9)+' 59.6 L'+cx+' 56.8 L'+(cx-1.9)+' 59.6 Z" fill="'+pal.dark+'" '+SW+'/>'+
+               '<path d="M'+(cx-4)+' 53.4 h8" fill="none" stroke="#FF7F9E" stroke-width="1.4" stroke-linecap="round" opacity=".75"/>';
+      };
+      l=hoof(24); r=hoof(40);
+    }
+    return part("foot-l",24,51,l)+part("foot-r",40,51,r);
+  }
+  function arms(dark){
+    return part("arm-l",14,38,'<ellipse cx="10.5" cy="42" rx="4.8" ry="5.8" fill="'+dark+'" '+SW+'/>')+
+           part("arm-r",50,38,'<ellipse cx="53.5" cy="42" rx="4.8" ry="5.8" fill="'+dark+'" '+SW+'/>');
+  }
+  function petSVG(kind,tone){
+    const pal=TONES[kind]||TONES.pig;
+    const t=pal.body[tone%3];
+    const body='<circle cx="32" cy="34" r="20" fill="'+t+'" '+SW+'/>';
+    let ears="",face="",behind="";
+    if(kind==="chick"){
+      ears=part("ear-l",30,16,'<path d="M29.6 16 C26.6 9 29 5.6 31.8 10.8 L32.6 16Z" fill="'+t+'" '+SW+'/>')+
+           part("ear-r",34,16,'<path d="M34.6 16 C37.6 9.6 40.6 10.6 37.4 15.2 L35 16.4Z" fill="'+t+'" '+SW+'/>');
+      face=eyesAt(30)+blushAt(38)+
+           '<path d="M27.4 35.4 L36.6 35.4 L32 41.4Z" fill="#FF9A3C" '+SW+'/>';
+    }else if(kind==="cat"){
+      ears=part("ear-l",19,23,'<path d="M15 25 L14 9 L26.5 17Z" fill="'+t+'" '+SW+'/><path d="M17.6 21 L17.2 13.4 L23 17.6Z" fill="#FF9DB5"/>')+
+           part("ear-r",45,23,'<path d="M49 25 L50 9 L37.5 17Z" fill="'+t+'" '+SW+'/><path d="M46.4 21 L46.8 13.4 L41 17.6Z" fill="#FF9DB5"/>');
+      behind='<path d="M16 34.6 L9.6 33.6M16 37.6 L9.6 38.6M48 34.6 L54.4 33.6M48 37.6 L54.4 38.6" fill="none" '+SW+'/>';
+      face='<path d="M28 15.8v4M32 15.2v4.8M36 15.8v4" fill="none" '+SW+'/>'+
+           eyesAt(32)+blushAt(40)+
+           '<path d="M30.2 36.8 L33.8 36.8 L32 39Z" fill="#FF8FA8" '+SW+'/>'+
+           '<path d="M32 39 C32 41.6 29 42.2 28.4 40.6M32 39 C32 41.6 35 42.2 35.6 40.6" fill="none" '+SW+'/>';
+    }else if(kind==="dog"){
+      ears=part("ear-l flop",17,19,'<path d="M17.5 17 C8 15.5 3.8 28 6.4 39 C8.4 45.5 15.8 44.5 16.6 37.5 C17.2 31 17.4 24 19 20.5Z" fill="'+pal.dark+'" '+SW+'/>')+
+           part("ear-r flop",47,19,'<path d="M46.5 17 C56 15.5 60.2 28 57.6 39 C55.6 45.5 48.2 44.5 47.4 37.5 C46.8 31 46.6 24 45 20.5Z" fill="'+pal.dark+'" '+SW+'/>');
+      face='<ellipse cx="25" cy="30.6" rx="5.8" ry="6.4" fill="'+pal.dark+'" opacity=".42"/>'+
+           eyesAt(30)+blushAt(38)+
+           '<ellipse cx="32" cy="41.6" rx="10.4" ry="6.8" fill="#FFF3E2"/>'+
+           '<ellipse cx="32" cy="38" rx="3.4" ry="2.6" fill="'+INK+'"/>'+
+           '<path d="M32 40.6 C32 43.4 28.6 44 28 42.6M32 40.6 C32 43.4 35.4 44 36 42.6" fill="none" '+SW+'/>'+
+           '<path d="M30.2 43.8 h3.6 v2 a1.8 1.8 0 0 1 -3.6 0z" fill="#FF8FA8" '+SW+'/>';
+    }else{
+      ears=part("ear-l",19,21,'<path d="M16 22.5 C12.5 14.5 14.5 8.5 19.5 11.5 L25 18Z" fill="'+t+'" '+SW+'/>')+
+           part("ear-r",45,21,'<path d="M48 22.5 C51.5 14.5 49.5 8.5 44.5 11.5 L39 18Z" fill="'+t+'" '+SW+'/>');
+      face=eyesAt(31)+blushAt(40)+
+           '<ellipse cx="32" cy="39.5" rx="8.6" ry="6" fill="#FF93AC" '+SW+'/>'+
+           '<ellipse cx="28.6" cy="39.5" rx="1.5" ry="2.1" fill="'+INK+'"/><ellipse cx="35.4" cy="39.5" rx="1.5" ry="2.1" fill="'+INK+'"/>';
+    }
+    // 脚单独一层：正常跳的时候跟着身体一起离地，“没跳起来”的那只脚留在垫子上
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><g class="pet-feet">'+feet(kind,pal)+'</g><g class="pet">'+ears+body+behind+arms(pal.dark)+face+'</g></svg>';
+  }
+  // 一个“格子”：垫子 + 影子 + 会跳的角色；--delay 让每只的节奏错开，--blink 让眨眼时间各不相同
+  function petCell(kind,tone,i,tag,attrs,extraClass){
+    const style="--delay:"+((i*0.137)%1.5).toFixed(2)+"s;--blink:"+((i*0.83)%4.6).toFixed(2)+"s";
+    return "<"+tag+' class="pet-cell'+(extraClass?" "+extraClass:"")+'" style="'+style+'" '+(attrs||"")+">"+
+      '<span class="plate"></span><span class="shadow"></span>'+
+      '<span class="pet-wrap">'+petSVG(kind,tone)+"</span></"+tag+">";
+  }
+
+  // ---------- 训练清单数据 ----------
+  const trainings=[
+    {game:"pig",size:"wide",cat:"attention",tint:"#E9F5D9",kind:"注意力 · 视觉搜索",title:"谁没跳起来",
+     desc:"大家都在跳，只有一只使劲往上够、脚却还踩在垫子上。倒计时结束前把它找出来。",meta:"约 20 秒 · 三档难度",
+     art:'<div class="art-row">'+["pig","chick","cat","dog"].map((k,idx)=>petCell(k,0,idx,"div","",'art-pet')).join("")+'</div>'},
+    {game:"memory",size:"narrow",cat:"memory",tint:"#E4F3FB",kind:"工作记忆 · 数字",title:"数字泡泡",
+     desc:"看一遍数字，再按顺序点出来。三轮，一次比一次长。",meta:"约 2 分钟",
+     art:'<svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">'+
+         '<circle cx="45" cy="55" r="28" fill="#9BDCF5" stroke="#1D3438" stroke-width="2"/><text x="45" y="66" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="28" font-weight="700" fill="#1D3438">7</text>'+
+         '<circle cx="95" cy="38" r="22" fill="#D5F36E" stroke="#1D3438" stroke-width="2"/><text x="95" y="47" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#1D3438">3</text></svg>'},
+    {game:"stroop",size:"",cat:"control",tint:"#EFE9FF",kind:"抑制控制 · 干扰",title:"颜色急转弯",
+     desc:"字写着“粉色”，字却是紫色的。别读字，点字本身的颜色。",meta:"45 秒 · 12 题",
+     art:'<svg width="160" height="100" viewBox="0 0 160 100" fill="none" aria-hidden="true">'+
+         '<rect x="20" y="18" width="120" height="64" rx="16" fill="#fff" stroke="#1D3438" stroke-width="2"/>'+
+         '<text x="80" y="66" text-anchor="middle" font-family="PingFang SC,sans-serif" font-size="40" font-weight="800" fill="#6A55D6">粉色</text></svg>'},
+    {game:"reaction",size:"",cat:"speed",tint:"#FFF2D2",kind:"反应速度 · 视觉",title:"闪电拍拍",
+     desc:"九个泡泡里会随机亮起一个。亮了就拍，看看十轮平均多快。",meta:"约 40 秒 · 10 轮",
+     art:'<svg width="140" height="100" viewBox="0 0 140 100" fill="none" aria-hidden="true">'+
+         '<circle cx="70" cy="50" r="34" fill="#FFDE85" stroke="#1D3438" stroke-width="2"/>'+
+         '<path d="M76 24 L54 55 H70 L64 77 L88 44 H72 Z" fill="#fff" stroke="#1D3438" stroke-width="2" stroke-linejoin="round"/></svg>'}
+  ];
+  function renderTrainings(){
+    $("#training-grid").innerHTML=trainings.map(t=>
+      '<button class="training-card '+t.size+'" data-cat="'+t.cat+'" data-start="'+t.game+'" style="--tint:'+t.tint+'">'+
+        '<div class="card-art">'+t.art+'</div>'+
+        '<div class="card-body"><div class="card-kind">'+t.kind+'</div><div class="card-title">'+t.title+'</div>'+
+        '<p class="card-desc">'+t.desc+'</p>'+
+        '<div class="card-meta"><span>'+t.meta+'</span><span class="best" data-best="'+t.game+'"></span>'+
+        '<span class="card-go" aria-hidden="true">↗</span></div></div></button>').join("");
+  }
+  function renderAnimalPicks(){
+    document.querySelectorAll(".animal-pick").forEach(b=>{
+      b.innerHTML=petSVG(b.dataset.animal,0)+"<span>"+b.textContent+"</span>";
+      b.setAttribute("aria-pressed",String(b.dataset.animal===state.animal));
+    });
+  }
+  function buildPreview(){
+    let html="";
+    for(let i=0;i<72;i++) html+=petCell(state.animal,i%3,i,"div");
+    $("#preview-grid").innerHTML=html;
+  }
+
+  // ---------- 1. 谁没跳起来 ----------
+  function fitPigGrid(){
+    const grid=$("#pig-grid");
+    if(!grid) return;
+    const cfg=pigLevels[state.level];
+    const avail=Math.max(300,window.innerHeight-340);
+    grid.style.maxWidth=Math.min(880,Math.round(avail*cfg.cols/cfg.rows))+"px";
+  }
+  window.addEventListener("resize",function(){ if(state.game==="pig") fitPigGrid(); });
+  function initPig(){
+    clearTimers();
+    overlay.hidden=true;
+    const cfg=pigLevels[state.level];
+    const name=animalNames[state.animal];
+    stage.className="stage pig-stage";
+    stage.innerHTML='<p class="stage-tip">找到那只使劲了却没跳起来的'+name+'（脚还在垫子上）</p>'+
+      '<div class="pig-grid" id="pig-grid" role="group" aria-label="'+name+'方格，找出没有跳起来的那只"></div>';
+    const grid=$("#pig-grid");
+    grid.style.setProperty("--cols",cfg.cols);
+    fitPigGrid();
+    const total=cfg.cols*cfg.rows;
+    const odd=Math.floor(Math.random()*total);
+    let html="";
+    for(let i=0;i<total;i++){
+      const row=Math.floor(i/cfg.cols)+1, col=i%cfg.cols+1;
+      html+=petCell(state.animal,i%3,i,"button",'data-index="'+i+'" aria-label="第'+row+'行第'+col+'列"',i===odd?"odd":"");
+    }
+    grid.innerHTML=html;
+    state.game="pig";
+    setHud("1 / 1",cfg.seconds+"s");
+    setTimerBar(1);
+    stage.onclick=function(e){
+      const cell=e.target.closest(".pet-cell");
+      if(!cell || !state.interval) return;
+      if(cell.classList.contains("odd")){
+        const score=Math.max(10,state.remaining*10-2);
+        const ratio=state.remaining/cfg.seconds;
+        const stars=ratio>.6?3:ratio>.3?2:1;
+        showResult({
+          win:true,title:"找到啦！",stars:stars,
+          desc:"剩 "+state.remaining+" 秒就找到了，眼神很稳。",
+          score:score+" 分 · "+cfg.label+"难度",
+          save:()=>saveBest("pig",score,false)
+        });
+      }else if(!cell.classList.contains("wrong")){
+        cell.classList.add("wrong");
+        state.remaining=Math.max(0,state.remaining-2);
+        $("#hud-timer").textContent=state.remaining+"s";
+        setTimerBar(state.remaining/cfg.seconds);
+      }
+    };
+    countdown(cfg.seconds,function(left){
+      $("#hud-timer").textContent=left+"s";
+      setTimerBar(left/cfg.seconds);
+    },function(){
+      showResult({win:false,title:"时间到",stars:0,
+        desc:"那只"+name+"就在方格某个角落，再试一次就能锁定它。",
+        score:"本次未找到"});
+    });
+  }
+
+  // ---------- 2. 数字泡泡 ----------
+  function initMemory(){
+    stage.className="stage";
+    state.game="memory";
+    setTimerBar(null);
+    const lengths=[4,5,6];
+    let round=0;
+    function memorize(){
+      round++;
+      const digits=Array.from({length:lengths[round-1]},()=>Math.floor(Math.random()*10)).join("");
+      setHud(round+" / 3","—");
+      stage.innerHTML='<p class="stage-hint">记住这几个数字</p><div class="memory-digits">'+
+        digits.split("").map(d=>'<div class="digit-bubble">'+d+'</div>').join("")+'</div>';
+      later(()=>answer(digits),3000);
+    }
+    function answer(digits){
+      let value="";
+      stage.innerHTML='<p class="stage-hint">按顺序点出刚才的数字</p><div class="answer-slots" id="slots"></div><div class="keypad" id="keypad">'+
+        [0,1,2,3,4,5,6,7,8,9].map(n=>'<button class="key" data-key="'+n+'">'+n+'</button>').join("")+
+        '<button class="key wide-key" data-key="del">删除</button><button class="key ok-key" data-key="ok">确定</button></div>';
+      const slots=$("#slots");
+      function render(){
+        slots.innerHTML=digits.split("").map((_,i)=>'<div class="slot'+(i<value.length?" filled":"")+'">'+(value[i]||"")+'</div>').join("");
+      }
+      render();
+      stage.onclick=function(e){
+        const key=e.target.closest("[data-key]");
+        if(!key || state.game!=="memory") return;
+        const k=key.dataset.key;
+        if(k==="del"){ value=value.slice(0,-1); render(); return; }
+        if(k==="ok"){
+          if(value===digits){
+            stage.onclick=null;
+            if(round<3){ later(memorize,500); }
+            else showResult({win:true,title:"全记住了！",stars:3,
+              desc:"四、五、六位，一轮都没漏。",score:"3 / 3 轮 · 12 个数字",
+              save:()=>saveBest("memory",3,false)});
+          }else{
+            showResult({win:false,title:"顺序记混了",stars:Math.max(1,round-1),
+              desc:"正确顺序是 "+digits+"。看清楚再点，下一轮更稳。",score:"完成 "+(round-1)+" / 3 轮"});
+          }
+          return;
+        }
+        if(value.length<digits.length){ value+=k; render(); }
+      };
+    }
+    memorize();
+  }
+
+  // ---------- 3. 颜色急转弯 ----------
+  function initStroop(){
+    stage.className="stage";
+    state.game="stroop";
+    const words=[
+      {name:"粉色",ink:"pink-deep",swatch:"#FF91A7"},
+      {name:"紫色",ink:"purple",swatch:"#9C8CFF"},
+      {name:"绿色",ink:"green",swatch:"#D5F36E"},
+      {name:"黄色",ink:"yellow",swatch:"#FFDE85"}
+    ];
+    const inkColors={"pink-deep":"#C64C68",purple:"#6A55D6",green:"#3D7A3F",yellow:"#A66A00"};
+    let index=0, correct=0, locked=false, currentInk="";
+    state.remaining=45;
+    setTimerBar(null);
+    function next(){
+      if(index>=words.length){ finish(); return; }
+      locked=false;
+      const word=words[Math.floor(Math.random()*words.length)];
+      const others=words.filter(w=>w.ink!==word.ink);
+      const ink=others[Math.floor(Math.random()*others.length)];
+      currentInk=ink.ink;
+      setHud((index+1)+" / "+words.length,state.remaining+"s");
+      stage.innerHTML='<p class="stroop-prompt">这个字是什么颜色？</p>'+
+        '<p class="stroop-word" style="color:'+inkColors[ink.ink]+'">'+word.name+'</p>'+
+        '<div class="color-options" role="group" aria-label="选择字的颜色">'+
+        words.map(w=>'<button class="color-btn" data-ink="'+w.ink+'" style="--swatch:'+w.swatch+'">'+w.name+'</button>').join("")+'</div>';
+    }
+    stage.onclick=function(e){
+      const btn=e.target.closest("[data-ink]");
+      if(!btn || locked || state.game!=="stroop") return;
+      locked=true;
+      if(btn.dataset.ink===currentInk) correct++;
+      index++;
+      later(next,130);
+    };
+    next();
+    countdown(45,left=>{ $("#hud-timer").textContent=left+"s"; },finish);
+
+    function finish(){
+      if(state.game!=="stroop") return;
+      const stars=correct>=10?3:correct>=7?2:correct>=4?1:0;
+      showResult({
+        win:correct>=7,title:correct>=10?"反应干净利落！":"做完啦",stars:stars,
+        desc:"12 题里答对 "+correct+" 题。字和颜色打架的时候，眼睛需要一点时间。",
+        score:correct+" / 12 题",
+        save:correct>=1?()=>saveBest("stroop",correct,false):undefined
+      });
+    }
+  }
+
+  // ---------- 4. 闪电拍拍 ----------
+  function initReaction(){
+    stage.className="stage";
+    state.game="reaction";
+    setTimerBar(null);
+    let round=0, lit=-1, litAt=0, results=[], waiting=false, locked=false, earlyDone=false;
+    stage.innerHTML='<p class="stage-hint" id="reaction-hint">等泡泡亮起来，亮了就拍</p>'+
+      '<div class="bubble-grid" id="bubble-grid" role="group" aria-label="九个泡泡，拍亮起的那个">'+
+      Array.from({length:9},(_,i)=>'<button class="bubble" data-i="'+i+'" aria-label="第 '+(i+1)+' 个泡泡"></button>').join("")+
+      '</div><p class="reaction-readout" id="reaction-readout">平均反应 — ms</p>';
+    const bubbles=$$(".bubble",stage);
+    setHud("1 / 10","—");
+
+    function lightNext(){
+      if(round>=10){ finish(); return; }
+      locked=false; waiting=true; lit=-1; earlyDone=false;
+      bubbles.forEach(b=>b.classList.remove("lit","early"));
+      $("#reaction-hint").textContent="等泡泡亮起来…";
+      later(function(){
+        if(state.game!=="reaction") return;
+        let n=Math.floor(Math.random()*9);
+        if(n===lit) n=(n+1)%9;
+        lit=n; litAt=performance.now(); waiting=false;
+        bubbles[n].classList.add("lit");
+        $("#reaction-hint").textContent="亮了！快拍";
+      },600+Math.random()*1200);
+      later(function(){
+        if(state.game!=="reaction" || locked) return;
+        locked=true;
+        results.push(2000);
+        bubbles[lit]&&bubbles[lit].classList.remove("lit");
+        nextRound();
+      },3200);
+    }
+    function nextRound(){
+      round++;
+      const avg=results.length?Math.round(results.reduce((a,b)=>a+b,0)/results.length):0;
+      $("#reaction-readout").textContent="平均反应 "+avg+" ms";
+      setHud(Math.min(round+1,10)+" / 10","—");
+      later(lightNext,420);
+    }
+    stage.onclick=function(e){
+      const btn=e.target.closest(".bubble");
+      if(!btn || state.game!=="reaction" || locked) return;
+      const i=Number(btn.dataset.i);
+      if(waiting){
+        if(earlyDone) return;
+        earlyDone=true;
+        btn.classList.add("early");
+        results.push(2400);
+        $("#reaction-hint").textContent="还没亮呢，等下一次";
+        return;
+      }
+      if(i!==lit) return;
+      locked=true;
+      const ms=Math.min(2000,Math.round(performance.now()-litAt));
+      results.push(ms);
+      bubbles[i].classList.remove("lit");
+      $("#reaction-hint").textContent=ms+" ms，下一轮准备";
+      nextRound();
+    };
+    lightNext();
+
+    function finish(){
+      const avg=Math.round(results.reduce((a,b)=>a+b,0)/results.length);
+      const stars=avg<350?3:avg<550?2:1;
+      showResult({
+        win:true,title:"十轮完成",stars:stars,
+        desc:"平均 "+avg+" 毫秒。想再快一点，就盯着方格中间看。",
+        score:"平均 "+avg+" ms",
+        save:()=>saveBest("reaction",avg,true)
+      });
+    }
+  }
+
+  function $$ (sel,root=document){ return Array.from(root.querySelectorAll(sel)); }
+
+  function startGame(type){
+    showView("game");
+    const info=gameInfo[type];
+    $("#game-title").textContent=info.title;
+    $("#game-tag").textContent=info.tag;
+    $("#level-row").hidden=(type!=="pig");
+    $("#animal-row").hidden=(type!=="pig");
+    state.game=type;
+    if(type==="pig") initPig();
+    else if(type==="memory") initMemory();
+    else if(type==="stroop") initStroop();
+    else if(type==="reaction") initReaction();
+  }
+
+  function backToList(){
+    showView("home");
+    const target=$("#trainings");
+    if(target) target.scrollIntoView({behavior:"auto",block:"start"});
+  }
+
+  // ---------- bindings ----------
+  document.addEventListener("click",function(e){
+    const go=e.target.closest("[data-go]");
+    if(go){ showView(go.dataset.go); return; }
+    const scrollBtn=e.target.closest("[data-scroll]");
+    if(scrollBtn){
+      const target=$(scrollBtn.dataset.scroll);
+      if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+      return;
+    }
+    if(e.target.closest("[data-back-list]")){ backToList(); return; }
+    const start=e.target.closest("[data-start]");
+    if(start){ startGame(start.dataset.start); return; }
+    const filter=e.target.closest("[data-filter]");
+    if(filter){
+      document.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b===filter)));
+      const cat=filter.dataset.filter;
+      document.querySelectorAll(".training-card").forEach(c=>{
+        c.hidden=(cat!=="all"&&c.dataset.cat!==cat);
+      });
+      return;
+    }
+    const animal=e.target.closest("[data-animal]");
+    if(animal){
+      state.animal=animal.dataset.animal;
+      renderAnimalPicks();
+      buildPreview();
+      initPig();
+      return;
+    }
+    const level=e.target.closest("[data-level]");
+    if(level){
+      state.level=level.dataset.level;
+      document.querySelectorAll(".level").forEach(b=>b.setAttribute("aria-pressed",String(b===level)));
+      initPig();
+    }
+  });
+  $("#how-btn").addEventListener("click",()=>$("#steps").scrollIntoView({behavior:"smooth",block:"start"}));
+  $("#again-btn").addEventListener("click",()=>startGame(state.game));
+  $("#select-btn").addEventListener("click",backToList);
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape" && !overlay.hidden) backToList();
+  });
+
+  // ---------- 初始化 ----------
+  renderTrainings();
+  renderAnimalPicks();
+  buildPreview();
+  if(window.innerWidth<600) state.level="easy";
+  document.querySelectorAll(".level").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.level===state.level)));
+  updateBestLabels();
+  const deep=(location.hash||"").replace("#","");
+  if(Object.prototype.hasOwnProperty.call(gameInfo,deep)) startGame(deep);
+})();
+</script>
+</body>
+</html>

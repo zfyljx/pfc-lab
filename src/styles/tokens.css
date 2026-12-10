@@ -1,0 +1,51 @@
+/* 主题「脑泡泡实验室」：冷薄荷纸底 + 深青墨描边 + 粉/紫/柠檬点缀 */
+:root {
+  --paper: #F3F7F2;
+  --card: #FFFFFF;
+  --ink: #1D3438;
+  --muted: #5F777A;
+  --pink: #FF91A7;
+  --pink-deep: #C64C68;
+  --lilac: #9C8CFF;
+  --lime: #D5F36E;
+  --sky: #9BDCF5;
+  --butter: #FFDE85;
+  --line: 2px solid var(--ink);
+  --hard-shadow: 5px 5px 0 var(--ink);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(#1d343812 1px, transparent 1px);
+  background-size: 22px 22px;
+  font-family: "Nunito", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  right: -180px;
+  top: -180px;
+  background: radial-gradient(circle, #d5f36e55, transparent 68%);
+  pointer-events: none;
+}
+
+button { font: inherit; color: inherit; }
+
+:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
+
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
