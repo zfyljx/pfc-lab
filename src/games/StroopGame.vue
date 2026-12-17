@@ -82,7 +82,8 @@ function finish() {
     stars: right >= 10 ? 3 : right >= 7 ? 2 : right >= 4 ? 1 : 0,
     desc: `${TOTAL} 题里答对 ${right} 题，用时 ${used} 秒。字和颜色打架的时候，眼睛需要一点时间。`,
     score: `${right} / ${TOTAL} 题 · 用时 ${used} 秒`,
-    save: right >= 1 ? { value: right } : undefined
+    // 最佳纪录按用时（秒）记，越少越好；只有过关才记，避免乱点刷出很低的假秒数
+    save: right >= 7 ? { value: used, lowerBetter: true } : undefined
   })
 }
 

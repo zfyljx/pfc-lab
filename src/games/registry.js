@@ -51,7 +51,7 @@ export const games = {
     defaultLevel: 'normal',
     /** 窄屏默认用更省眼睛的一档 */
     compactLevel: 'easy',
-    bestLabel: (v) => `最佳 ${v} 分`
+    bestLabel: (v) => `最佳 ${v} 秒`
   },
   memory: {
     id: 'memory',
@@ -65,7 +65,7 @@ export const games = {
     title: '颜色急转弯',
     tag: '抑制控制',
     component: StroopGame,
-    bestLabel: (v) => `最佳 ${v}/12`
+    bestLabel: (v) => `最佳 ${v} 秒`
   },
   reaction: {
     id: 'reaction',

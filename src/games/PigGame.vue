@@ -215,7 +215,8 @@ function finish(win) {
       score: isTimed.value
         ? `${score} 分 · 用时 ${c.seconds - countdown.remaining.value} 秒 · ${c.label}`
         : `用时 ${formatElapsed(elapsed.value)} · ${c.label}`,
-      save: { value: score }
+      // 最佳纪录按用时（秒）记，越少越好：限时关用总时长减剩余，不限时关用正计时累计
+      save: { value: isTimed.value ? c.seconds - countdown.remaining.value : elapsed.value, lowerBetter: true }
     })
   } else {
     emit('finish', {
