@@ -16,7 +16,8 @@ import { TRACKING_LEVELS } from './trackingLevels'
  * - 每档难度开始前都先停在开始闸门，用户点了「开始」才计时。
  */
 const props = defineProps({
-  level: { type: String, default: 'one' }
+  level: { type: String, default: 'one' },
+  best: { type: String, default: '' }
 })
 
 const emit = defineEmits(['hud', 'finish'])
@@ -350,7 +351,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="stageEl" class="stage track-stage">
-    <StartGate v-if="!started" :title="gate.title" :hint="gate.hint" :points="gate.points" @start="begin" />
+    <StartGate v-if="!started" :title="gate.title" :hint="gate.hint" :points="gate.points" :best="best" @start="begin" />
 
     <template v-else>
       <p class="stage-tip">{{ hint }}</p>

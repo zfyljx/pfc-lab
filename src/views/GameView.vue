@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import HudBar from '@/components/game/HudBar.vue'
 import LevelPicker from '@/components/ui/LevelPicker.vue'
 import ResultDialog from '@/components/ui/ResultDialog.vue'
-import { games } from '@/games/registry'
+import { games, levelKey } from '@/games/registry'
 import { useProgressStore } from '@/stores/progress'
 
 const route = useRoute()
@@ -27,6 +27,16 @@ const level = computed(() => {
   return compact && game.value.compactLevel ? game.value.compactLevel : game.value.defaultLevel
 })
 
+/** 当前关卡的纪录键（如 pig-2、reaction-3），每关各记各的 */
+const recordKey = computed(() => (game.value ? levelKey(game.value, level.value) : ''))
+
+/** 当前关的最佳纪录文本；没玩过（无纪录）返回空，开始面板据此不显示 */
+const bestText = computed(() => {
+  if (!game.value) return ''
+  const value = store.best[recordKey.value]
+  return value === undefined ? '' : game.value.bestLabel(value, level.value)
+})
+
 /** 难度按 levels 对象的书写顺序递增；当前难度后面还有就是有下一关 */
 const nextLevel = computed(() => {
   if (!game.value?.levels) return null
@@ -46,7 +56,7 @@ function onHud(next) {
 function onFinish(payload) {
   result.value = payload
   if (payload.save && payload.save.value !== undefined) {
-    store.record(game.value.id, payload.save.value, Boolean(payload.save.lowerBetter))
+    store.record(recordKey.value, payload.save.value, Boolean(payload.save.lowerBetter))
   }
   resultOpen.value = true
 }
@@ -106,6 +116,7 @@ watch(
       :is="game.component"
       :key="`${game.id}-${runId}`"
       v-bind="game.levels ? { level } : {}"
+      :best="bestText"
       @hud="onHud"
       @finish="onFinish"
     />

@@ -10,6 +10,7 @@ import { pick } from '@/utils/random'
  * 字义和字的颜色故意不一致，要压住“读字”的冲动，点字本身的颜色。
  * 共 12 题，限时 45 秒。进页面先停在开始闸门，点「开始」才开始计时。
  */
+defineProps({ best: { type: String, default: '' } })
 const emit = defineEmits(['hud', 'finish'])
 const countdown = useCountdown()
 const { started, begin: openGate } = useGameStart()
@@ -28,14 +29,6 @@ const WORDS = [
   { name: '绿色', ink: 'green', swatch: '#D5F36E' },
   { name: '黄色', ink: 'yellow', swatch: '#FFDE85' }
 ]
-
-/** 字实际显示用的颜色（比按钮底色更深，保证对比度） */
-const INK_COLORS = {
-  'pink-deep': '#C64C68',
-  purple: '#6A55D6',
-  green: '#3D7A3F',
-  yellow: '#A66A00'
-}
 
 const index = ref(0)
 const correct = ref(0)
@@ -63,7 +56,8 @@ function next() {
   const word = pick(WORDS)
   // 颜色一定和字义不同，否则就失去干扰了
   const ink = pick(WORDS.filter((w) => w.ink !== word.ink))
-  question.value = { name: word.name, color: INK_COLORS[ink.ink], answer: ink.ink }
+  // 题目字色和选项按钮用同一套色值，保证「字的颜色」和「要点哪个按钮」一眼对得上
+  question.value = { name: word.name, color: ink.swatch, answer: ink.ink }
   pushHud()
 }
 
@@ -80,12 +74,14 @@ function finish() {
   done = true
   countdown.stop()
   const right = correct.value
+  // 倒计时关：结算显示“用时”（总时长 − 剩余），不是剩余秒数
+  const used = SECONDS - countdown.remaining.value
   emit('finish', {
     win: right >= 7,
     title: right >= 10 ? '反应干净利落！' : '做完啦',
     stars: right >= 10 ? 3 : right >= 7 ? 2 : right >= 4 ? 1 : 0,
-    desc: `${TOTAL} 题里答对 ${right} 题。字和颜色打架的时候，眼睛需要一点时间。`,
-    score: `${right} / ${TOTAL} 题`,
+    desc: `${TOTAL} 题里答对 ${right} 题，用时 ${used} 秒。字和颜色打架的时候，眼睛需要一点时间。`,
+    score: `${right} / ${TOTAL} 题 · 用时 ${used} 秒`,
     save: right >= 1 ? { value: right } : undefined
   })
 }
@@ -107,7 +103,7 @@ onMounted(() => {
 
 <template>
   <div class="stage">
-    <StartGate v-if="!started" :title="GATE.title" :hint="GATE.hint" :points="GATE.points" @start="begin" />
+    <StartGate v-if="!started" :title="GATE.title" :hint="GATE.hint" :points="GATE.points" :best="best" @start="begin" />
 
     <template v-else-if="question">
       <p class="stroop-prompt">这个字是什么颜色？</p>

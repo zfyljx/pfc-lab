@@ -1,5 +1,6 @@
 <script setup>
 import SiteHeader from '@/components/ui/SiteHeader.vue'
+import SiteFooter from '@/components/ui/SiteFooter.vue'
 </script>
 
 <template>
@@ -11,4 +12,5 @@ import SiteHeader from '@/components/ui/SiteHeader.vue'
       </Transition>
     </RouterView>
   </main>
+  <SiteFooter />
 </template>

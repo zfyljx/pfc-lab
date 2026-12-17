@@ -20,7 +20,8 @@ import { PIG_LEVELS } from './pigLevels'
  * - 每一档难度开始前都先停在开始闸门，用户点了「开始」才计时
  */
 const props = defineProps({
-  level: { type: String, default: 'normal' }
+  level: { type: String, default: 'normal' },
+  best: { type: String, default: '' }
 })
 
 const emit = defineEmits(['hud', 'finish'])
@@ -210,7 +211,10 @@ function finish(win) {
       desc: isTimed.value
         ? `仅用 ${c.seconds - countdown.remaining.value} 秒就找齐了，眼神很稳。`
         : `一万只里找齐两只，用时 ${formatElapsed(elapsed.value)}。`,
-      score: isTimed.value ? `${score} 分 · ${c.label}` : `用时 ${formatElapsed(elapsed.value)} · ${c.label}`,
+      // 两类关卡都显示“用时”：限时关用 总时长−剩余，不限时关用正计时累计
+      score: isTimed.value
+        ? `${score} 分 · 用时 ${c.seconds - countdown.remaining.value} 秒 · ${c.label}`
+        : `用时 ${formatElapsed(elapsed.value)} · ${c.label}`,
       save: { value: score }
     })
   } else {
@@ -262,7 +266,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="stageEl" class="stage pig-stage" :class="{ 'is-virtual': isVirtual }">
-    <StartGate v-if="!started" :title="gate.title" :hint="gate.hint" :points="gate.points" @start="begin" />
+    <StartGate v-if="!started" :title="gate.title" :hint="gate.hint" :points="gate.points" :best="best" @start="begin" />
 
     <template v-else>
       <!-- 虚拟滚动：整块方格可滚动，只渲染视口里的格子 -->

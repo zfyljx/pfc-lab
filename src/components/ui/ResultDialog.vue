@@ -38,11 +38,11 @@ const showNext = () => Boolean(props.nextLabel) && Boolean(props.result?.win)
     <p class="result-score mono">{{ result?.score }}</p>
 
     <template #actions>
-      <AppButton v-if="showNext()" variant="lime" size="sm" data-autofocus @click="$emit('next')">
-        下一关 · {{ nextLabel }}
-      </AppButton>
       <AppButton variant="primary" size="sm" :data-autofocus="showNext() ? undefined : ''" @click="$emit('again')">
         再来一次
+      </AppButton>
+      <AppButton v-if="showNext()" variant="lime" size="sm" data-autofocus @click="$emit('next')">
+        下一关 · {{ nextLabel }}
       </AppButton>
       <AppButton variant="ghost" size="sm" @click="$emit('list')">换个训练</AppButton>
     </template>

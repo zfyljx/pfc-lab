@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import TrainingArt from './TrainingArt.vue'
 import { useProgressStore } from '@/stores/progress'
+import { games, levelKey } from '@/games/registry'
 
 /**
  * 训练清单里的一张卡片。整张卡是一个路由链接，右键/新窗口打开都正常。
@@ -13,8 +14,12 @@ const props = defineProps({
 const store = useProgressStore()
 
 const best = computed(() => {
-  const value = store.best[props.item.id]
-  return value === undefined || !props.item.bestLabel ? '' : props.item.bestLabel(value)
+  const game = games[props.item.id]
+  if (!game) return ''
+  // 卡片展示默认关（无关卡的游戏就是它自己）的纪录，和进入游戏看到的第一关一致
+  const level = game.defaultLevel || ''
+  const value = store.best[levelKey(game, level)]
+  return value === undefined || !game.bestLabel ? '' : game.bestLabel(value, level)
 })
 </script>
 

@@ -22,7 +22,7 @@ function writeJSON(key, value) {
 }
 
 /**
- * 成绩与偏好：最佳成绩、每款训练选过的难度。
+ * 成绩与偏好：最佳成绩（按游戏 id + 关卡序号）、每款训练选过的难度。
  * 只存本机，不上传。
  */
 export const useProgressStore = defineStore('progress', () => {

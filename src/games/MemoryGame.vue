@@ -10,6 +10,7 @@ import { randInt } from '@/utils/random'
  * 三轮，数字长度 4 → 5 → 6 → 8。先看 3 秒，再按顺序点出来。
  * 进页面先停在开始闸门，点「开始」才出第一轮数字。
  */
+defineProps({ best: { type: String, default: '' } })
 const emit = defineEmits(['hud', 'finish'])
 const timers = useTimers()
 const { started, begin: openGate } = useGameStart()
@@ -100,7 +101,7 @@ onMounted(() => {
 
 <template>
   <div class="stage">
-    <StartGate v-if="!started" :title="GATE.title" :hint="GATE.hint" :points="GATE.points" @start="begin" />
+    <StartGate v-if="!started" :title="GATE.title" :hint="GATE.hint" :points="GATE.points" :best="best" @start="begin" />
 
     <template v-else-if="phase === 'memorize'">
       <p class="stage-hint">记住这几个数字</p>

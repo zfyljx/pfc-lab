@@ -36,7 +36,8 @@ const FLOAT_PAD = 6
 const FLOAT_EDGE = 6
 
 const props = defineProps({
-  level: { type: String, default: 'grid' }
+  level: { type: String, default: 'grid' },
+  best: { type: String, default: '' }
 })
 
 const emit = defineEmits(['hud', 'finish'])
@@ -64,7 +65,7 @@ const gate = computed(() => {
       ? '数字方块整齐排成方阵'
       : c.mode === 'disc'
         ? '大小、形状都不一样的数字块拼成一个圆盘'
-        : '每个方块都在不停飘动'
+        : '方块在不停飘动'
   return {
     title: c.label,
     hint: `按 1 → ${count.value || c.count} 的顺序依次点击数字。${how}，眼睛尽量别跟着一格一格找。`,
@@ -438,7 +439,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="stageEl" class="stage schulte-stage">
-    <StartGate v-if="!started" :title="gate.title" :hint="gate.hint" :points="gate.points" @start="begin" />
+    <StartGate v-if="!started" :title="gate.title" :hint="gate.hint" :points="gate.points" :best="best" @start="begin" />
 
     <template v-else>
       <p class="stage-tip">

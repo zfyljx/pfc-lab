@@ -15,19 +15,19 @@
  */
 export const SCHULTE_LEVELS = {
   grid: {
-    label: '整齐方阵',
+    label: '简单',
     mode: 'grid',
     count: 25,
     cols: 5
   },
   disc: {
-    label: '不规则圆盘',
+    label: '进阶',
     mode: 'disc',
     count: 49,
     cols: 5
   },
   float: {
-    label: '悬浮飘动',
+    label: '挑战',
     mode: 'float',
     count: 25,
     cols: 5

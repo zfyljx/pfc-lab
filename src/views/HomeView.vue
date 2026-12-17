@@ -55,8 +55,6 @@ onMounted(() => {
       </div>
     </div>
 
-    <p class="footer-note">脑泡泡实验室 · 把前额叶训练做成每天的小游戏</p>
-
     <!-- 玩法说明：复用通用弹窗 -->
     <AppDialog v-model:open="howOpen" title="怎么玩" description="每款训练 1–3 分钟，规则只有一句话。">
       <ul class="how-list">

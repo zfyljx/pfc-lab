@@ -105,7 +105,15 @@
 
 .page { max-width: 1180px; margin: 0 auto; padding: 56px 24px 96px; }
 
-.footer-note { text-align: center; padding: 26px 20px 40px; color: var(--muted); font-size: 0.85rem; }
+.site-footer {
+  text-align: center;
+  padding: 24px 20px 36px;
+  color: var(--muted);
+  border-top: 1px dashed rgba(29, 52, 56, 0.18);
+}
+.site-footer p { margin: 0; }
+.footer-brand { font-size: 0.85rem; margin-bottom: 6px; }
+.footer-copy { font-size: 0.78rem; opacity: 0.8; }
 
 /* ---------- dialog（AppDialog） ---------- */
 .app-dialog-backdrop {

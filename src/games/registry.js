@@ -5,8 +5,22 @@ import ReactionGame from './ReactionGame.vue'
 import TrackingGame from './TrackingGame.vue'
 import SchulteGame from './SchulteGame.vue'
 import { PIG_LEVELS } from './pigLevels'
+import { REACTION_LEVELS } from './reactionLevels'
 import { TRACKING_LEVELS } from './trackingLevels'
 import { SCHULTE_LEVELS } from './schulteLevels'
+
+/**
+ * 最佳纪录的键（游戏 id + 关卡序号）：
+ *   有关卡：${游戏id}-${序号}，序号按 levels 的书写顺序从 1 开始（pig-1、reaction-2…）
+ *   无关卡：游戏 id 本身（memory、stroop）
+ * 该键同时用于成绩存储和开始面板读取，保证「每关各记各的」。
+ */
+export function levelKey(game, level) {
+  if (!game.levels) return game.id
+  const ids = Object.keys(game.levels)
+  const i = ids.indexOf(level)
+  return `${game.id}-${i + 1}`
+}
 
 /**
  * 训练注册表：加一款新玩法只需要两步
@@ -58,7 +72,12 @@ export const games = {
     title: '闪电拍拍',
     tag: '反应速度',
     component: ReactionGame,
-    bestLabel: (v) => `最佳 ${v} ms`
+    levels: REACTION_LEVELS,
+    defaultLevel: 'single',
+    compactLevel: 'single',
+    /** 三关单位不同：速点关是「次」，其余是 ms */
+    bestLabel: (v, level) =>
+      level === 'rapid' ? `最佳 ${v} 次` : `最佳 ${v} ms`
   },
   tracking: {
     id: 'tracking',
@@ -66,7 +85,7 @@ export const games = {
     tag: '注意力',
     component: TrackingGame,
     levels: TRACKING_LEVELS,
-    defaultLevel: 'one',
+    defaultLevel: 'easy',
     bestLabel: (v) => `最佳 ${v} 星`
   },
   schulte: {
