@@ -233,7 +233,7 @@
 .single-circle.lit { background: var(--lilac); transform: scale(1.06); animation: glow 0.7s ease-in-out infinite alternate; }
 .single-circle.early { background: var(--pink); }
 
-/* 一分钟速点：两个小球在场地里随机落位 */
+/* 三十秒速点：两个小球在场地里随机落位 */
 .size-picker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .size-picker-label { font-weight: 800; color: var(--muted); font-size: 0.9rem; margin-right: 2px; }
 .size-btn {

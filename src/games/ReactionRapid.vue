@@ -5,8 +5,8 @@ import { useCountdown } from '@/composables/useCountdown'
 import { useGameStart } from '@/composables/useGameStart'
 
 /**
- * 闪电拍拍 · 一分钟速点（第三关）。
- * 场上两个同色小球，点中一个它就在原地消失、从别处重新冒出来；数 60 秒内一共点了多少个。
+ * 闪电拍拍 · 三十秒速点（第三关）。
+ * 场上两个同色小球，点中一个它就在原地消失、从别处重新冒出来；数 30 秒内一共点了多少个。
  * 开始前先选球的大小（大 / 中 / 小）；点中第一个球才开始倒计时。
  * 两个球用矩形不重叠约束重新落位，永远不会叠在一起。
  */
@@ -15,11 +15,11 @@ const emit = defineEmits(['hud', 'finish'])
 const countdown = useCountdown()
 const { started, begin: openGate } = useGameStart()
 
-const SECONDS = 60
+const SECONDS = 30
 const GATE = {
-  title: '一分钟速点',
-  hint: '场上两个小球，点第一个球开始计时，60 秒内看能点多少个。',
-  points: ['60 秒倒计时']
+  title: '三十秒速点',
+  hint: '场上两个小球，点第一个球开始计时，30 秒内看能点多少个。',
+  points: ['30 秒倒计时']
 }
 const SIZES = [
   { label: '大', value: 52 },
@@ -109,7 +109,7 @@ function finish() {
   emit('finish', {
     win: true,
     title: '时间到！',
-    stars: count >= 45 ? 3 : count >= 30 ? 2 : 1,
+    stars: count >= 23 ? 3 : count >= 15 ? 2 : 1,
     desc: `用时 ${used} 秒，一共点了 ${count} 次。${SIZES[sizeIndex.value].label}球档位，手速很稳。`,
     score: `点了 ${count} 次 · 用时 ${used} 秒 · ${SIZES[sizeIndex.value].label}球`,
     save: { value: count, lowerBetter: false }
